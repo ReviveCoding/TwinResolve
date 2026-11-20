@@ -43,9 +43,15 @@ def extract(archive_path):
                 frozen[key] = array("data/" + name + ".npy")
             np.savez_compressed(FLEET / f"controllers_{reg}.npz", **frozen)
 
-            with array(f"data/cohort_3_{reg}.npz") as cohort:
-                day_hash = hashlib.sha256(cohort["day"].tobytes()).hexdigest()
             reference = {}
+            with array(f"data/cohort_3_{reg}.npz") as cohort:
+                days = cohort["day"]
+                day_hash = hashlib.sha256(days.tobytes()).hexdigest()
+                if reg == 1:
+                    # Only the stress demand multiplier uses an exponential.
+                    reference["demand_kwh"] = days[..., 3]
+                    exact_fields = np.delete(days, 3, axis=-1)
+                    reference["other_fields_sha256"] = hashlib.sha256(exact_fields.tobytes()).hexdigest()
             for policy in POLICIES:
                 with array(f"results/panel/3_{reg}_legacy_{policy}.npz") as result:
                     reference[policy] = result["panels"][:, 0]

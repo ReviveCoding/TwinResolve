@@ -62,7 +62,7 @@ def run_panel(panel):
             if values[4] != 0 or not np.isclose(values[0], values[6:].mean(), atol=1e-8, rtol=0):
                 raise ValueError(f"Invalid dispatch at regime={reg}, panel={panel}, policy={POLICIES[i]}")
             means[i] += values[0] / 16
-    return days.tobytes(), means
+    return days, means
 
 
 def verify(regime, workers):
@@ -75,21 +75,42 @@ def verify(regime, workers):
         if expected.shape != (count, len(POLICIES)):
             raise ValueError("Incomplete panel reference")
         digest = hashlib.sha256()
+        exact_fields = hashlib.sha256()
+        max_demand_ulps = 0
+        reference_demand = reference["demand_kwh"] if regime == 1 else None
+        if reference_demand is not None and reference_demand.shape != (count, 8, 2, 8):
+            raise ValueError("Incomplete stress demand reference")
         totals, max_error = np.zeros(3), np.zeros(3)
         # Ordered results preserve the byte order in the original cohort archive.
         initialize(regime, library)
         with multiprocessing.get_context("fork").Pool(workers) as pool:
             for panel, (days, means) in enumerate(pool.imap(run_panel, range(count), chunksize=4)):
-                digest.update(days)
+                digest.update(days.tobytes())
+                if reference_demand is not None:
+                    exact_fields.update(np.delete(days, 3, axis=-1).tobytes())
+                    demand = days[..., 3]
+                    original = reference_demand[panel]
+                    # Both arrays are positive IEEE float64 kWh. Adjacent bit patterns are one ULP apart.
+                    if not np.all(np.isfinite(demand) & (demand > 0)):
+                        raise ValueError(f"Invalid stress demand in panel {panel}")
+                    error = int(np.abs(demand.view(np.int64) - original.view(np.int64)).max())
+                    if error > 4:
+                        raise ValueError(f"Stress demand differs by {error} ULPs at panel {panel}")
+                    max_demand_ulps = max(max_demand_ulps, error)
                 np.testing.assert_allclose(means, expected[panel], rtol=0, atol=1e-5,
                                            err_msg=f"regime={regime}, panel={panel}, policies={POLICIES}")
                 totals += means
                 max_error = np.maximum(max_error, abs(means - expected[panel]))
                 if (panel + 1) % 500 == 0:
                     print(f"Verified {panel + 1}/{count} panels", flush=True)
-        if digest.hexdigest() != reference["day_sha256"].item():
-            raise ValueError("Regenerated held-out fleet differs from the archived cohort")
-        print(f"Verified {count} panels, {count * 128:,} vehicle sessions and the cohort SHA-256.")
+        byte_exact = digest.hexdigest() == reference["day_sha256"].item()
+        if reference_demand is None and not byte_exact:
+            raise ValueError("Confirmation cohort SHA-256 differs from the archived cohort")
+        if reference_demand is not None:
+            if exact_fields.hexdigest() != reference["other_fields_sha256"].item():
+                raise ValueError("A stress input other than demand differs from the archived cohort")
+            print(f"Stress demand max difference: {max_demand_ulps} ULPs; all other fields byte-exact.")
+        print(f"Verified {count} panels and {count * 128:,} vehicle sessions. Full input byte match: {byte_exact}")
         for i, name in enumerate(POLICIES):
             print(f"{name}: mean shortfall {totals[i]/count:.6f} kWh, max panel error {max_error[i]:.3g} kWh")
         for i in (0, 1):
