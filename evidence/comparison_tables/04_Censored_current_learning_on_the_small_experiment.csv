@@ -1,0 +1,4 @@
+﻿Predictor,Overall MAE (A),Low-command MAE (A),Overall NLL,Low-command NLL
+LSTM trained on observed current,5.031,6.265,0.936,1.313
+LSTM with censored observation loss,2.455,4.669,0.521,0.977
+Static censored EM and observation law,1.934,4.044,0.364,0.805

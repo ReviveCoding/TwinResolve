@@ -1,0 +1,5 @@
+﻿Response law,Energy gain vs H: normal / stress (kWh/session),Additional cost upper bound: normal / stress ($/session)
+Legacy slot delay,0.13871 / 0.13678,0.01966 / 0.02127
+Four-second increase while charging,0.13614 / 0.13686,0.01913 / 0.02148
+Fourteen-second increase while charging,0.13665 / 0.13688,0.01926 / 0.02145
+Four-second increase including startup,0.13559 / 0.14762,0.02043 / 0.02543

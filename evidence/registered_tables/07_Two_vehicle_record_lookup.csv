@@ -1,0 +1,4 @@
+﻿Joint lookup versus fixed record type for two vehicles,Regret reduction in A-slots [paired 95% interval]
+V.hard.joint,"0.0063 [-0.0019, 0.0146]"
+V.smooth.joint,"0.0056 [-0.0045, 0.0153]"
+V.lateMissing.joint,"0.0021 [-0.0017, 0.0060]"

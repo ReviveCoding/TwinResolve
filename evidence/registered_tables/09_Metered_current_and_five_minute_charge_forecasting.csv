@@ -1,0 +1,19 @@
+﻿Field data,Predictor,Session-averaged MAE (A),"MAE reduction versus physics [weekly 95% interval], A",Complete five-minute events,Five-minute MAE (Ah)
+Caltech chronological,physical,2.328,"0.000 [0.000, 0.000]",28,0.2414
+Caltech chronological,tree,2.176,"0.151 [-0.537, 1.327]",28,0.2346
+Caltech chronological,treeRes,1.855,"0.473 [-0.018, 1.472]",28,0.2375
+Caltech chronological,lstmWall,2.544,"-0.216 [-1.357, 0.696]",28,0.2319
+Caltech chronological,lstmDualABC,2.371,"-0.044 [-0.078, -0.016]",28,0.2416
+Caltech chronological,tcn,2.404,"-0.076 [-1.298, 0.900]",28,0.2340
+Office 1 external,physical,3.706,"0.000 [0.000, 0.000]",2111,0.2586
+Office 1 external,tree,1.948,"1.758 [1.330, 2.248]",2111,0.2374
+Office 1 external,treeRes,1.607,"2.099 [1.698, 2.560]",2111,0.2376
+Office 1 external,lstmWall,3.485,"0.221 [0.086, 0.375]",2111,0.2595
+Office 1 external,lstmDualABC,3.674,"0.032 [0.023, 0.041]",2111,0.2583
+Office 1 external,tcn,3.215,"0.491 [0.328, 0.680]",2111,0.2554
+JPL transfer,physical,1.968,"0.000 [0.000, 0.000]",1751,0.1479
+JPL transfer,tree,1.698,"0.270 [0.127, 0.433]",1751,0.1350
+JPL transfer,treeRes,1.626,"0.342 [0.228, 0.482]",1751,0.1387
+JPL transfer,lstmWall,2.218,"-0.251 [-0.322, -0.179]",1751,0.1506
+JPL transfer,lstmDualABC,1.962,"0.006 [0.002, 0.010]",1751,0.1476
+JPL transfer,tcn,2.069,"-0.101 [-0.170, -0.030]",1751,0.1477

@@ -1,0 +1,9 @@
+﻿Environment,Policy,Replanned slots,p50 (µs),p95 (µs),p99 (µs)
+Normal,H0735,3467,2.3,9.4,14.4
+Stress,H0735,3235,2.3,9.5,14.8
+Normal,P0M,9663,3.3,10.3,16.5
+Stress,P0M,8954,3.7,10.2,15.6
+Normal,P1T,9663,3.0,9.2,22.7
+Stress,P1T,8954,2.7,7.8,12.2
+Normal,FULLintegrated,9663,3.6,11.6,27.4
+Stress,FULLintegrated,8954,3.3,10.5,33.0

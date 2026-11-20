@@ -1,0 +1,6 @@
+﻿Rule,Fixed delay,Smooth response
+No lookup,0.48108,0.42131
+Maximize entropy reduction,0.17761,0.19454
+Fixed record type with adaptive vehicle,0.08936,0.18846
+Joint vehicle and record decision value,0.08398,0.17574
+Joint choice without paired differential pulses,0.08398,0.17574

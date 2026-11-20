@@ -1,0 +1,23 @@
+﻿Technique,Execution status,Scope,Interpretation,Evidence file
+Initial controller and population/behavior histories,Prior study and current reproduction,"64 holdout panels, 4,096 vehicles",Primary contrast recomputed with original code,reproduced/original_v1_rerun.log
+"Personal history, site transfer and probability boundary calibration",Empirical rerun,8 session files and 201 current files,Time/user and external-site evaluation,reproduced/observed_verification.json
+GP storage planning and driver contracts,Simulation rerun,"Original planning, contract and compensation sensitivity","Same storage, no storage and uniform compensation",reproduced/T6_paired.csv
+Query × allocation × correction and control ablations,New simulation confirmation,"37 policies, 128 confirmation and 32 stress panels",Same information and update blocks,contrasts.csv
+38-action menu and strongest constant rule,New simulation confirmation,"Two independent confirmations, 128 + 128 panels","Coordinates, strength, fixed rule and reassignment",constant_control_effects.csv
+Value of component and combination menus,New supplementary confirmation,"16 subsets, 96 new confirmation and 24 stress panels",Exact average marginal contribution over 24 orders,component_attribution.csv
+Vehicle harm and risk aversion,Simulation exploration,"Eight penalties, two splits",Worst-decile loss and mean measured together,tail_policy.csv
+"Delay, identification, shared slots and first commands",Enumeration and numerical checks,"90 observation, 18 shared, 1,200 command and 16 identification checks",Theory checked on simplified problems,timely_information.csv
+Empirical predictors connected directly to control,New simulation confirmation,"26 combinations, 64 held-out panels",Time-binned forecasts and measured current coefficients,forecast_control.csv
+Time-series Transformer and external covariates,Fitted to measured records,11 settings × 3 seeds,Equal updates and input size. Limited recovery of publication timestamps,context_pretraining.csv
+Intervention on internal representations,Independent battery simulation,"15 methods, 1,536 test pairs",Reconstructing a change given the donor state,mechanism_rank.csv
+Qwen3-4B low-rank supervised training,Reduced-scope CPU execution,"Three training arms × three seeds, 256 holdout tasks",Frozen backbone and four-action output head,operator_summary.csv
+Learning from structured state,Executed,Same 144 training and 256 test tasks,"Character regression, normalized-state tree and explicit rule",operator_state_controls.csv
+Qwen3-VL visual actions,Executed with a local renderer,48 paired image/text tasks,Select a button to produce the final state,vision_summary.csv
+Operating API and SQL trace,Executed,"256 paired requests, 256 valid and 1,024 invalid",Measured in the same process,serving_audit.json
+Chronological shift and prediction recovery after an alert,Empirical evaluation,"1,829 Caltech and 3,086 JPL sessions",Alert threshold frozen on development. No true incident timestamp,arrival_monitor.csv
+User contribution clipping,Empirical aggregate,Four caps × five budgets × 32 noise draws,Utility of one histogram,privacy_utility.csv
+All-attention LoRA on dedicated GPU and extended tool trajectories,Not run,Device occupied by an independent GPU study,Outside the scope of the output-head fits,
+Causal effect of commands at an actual station,Not run,Requires site metering and control authority,Reported operating performance comes from executed simulation,
+Physical-state intervention in a time-series Transformer,Additional simulation,"Same 1,536 pairs and 15 comparators",Same battery data and projection controls as the MLP,mechanism_transformer.csv
+CPU inference-engine benchmark,Scope specified by the result table,Completed requests recorded,"Weights, engine, caching and concurrency specified",engine_summary.csv
+Cross-engine speed for original Qwen3-4B AWQ,"Initialization and recovery attempted, zero completed requests",Terminated loading weights or during warm-up under CPU memory constraints,No speed ratio. 4B GGUF and 0.6B measurements are separate,engine_attempts.csv

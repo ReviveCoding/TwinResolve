@@ -1,0 +1,17 @@
+﻿Environment,Post hoc policy,Fixed comparator,U reduction [95% interval],Additional cost,Lookups/panel
+Normal,P2TreeM,P0M,"-0.0292 [-0.0304, -0.0280]",-0.0033,Not applicable
+Normal,P2TreeM,P1M,"0.0025 [0.0021, 0.0030]",0.0002,Not applicable
+Normal,P2TreeT,P0T,"-0.0309 [-0.0321, -0.0297]",-0.0034,Not applicable
+Normal,P2TreeT,P1T,"0.0028 [0.0023, 0.0032]",0.0002,Not applicable
+Normal,Qopt_positive4,Qv2_none,"-0.0005 [-0.0011, 0.0002]",-0.0002,1.38
+Normal,Qopt_positive4,Qv2_joint_4,"0.0020 [0.0012, 0.0027]",0.0004,1.38
+Normal,Qopt_devselect4,Qv2_none,"0.0000 [0.0000, 0.0000]",0.0000,0.00
+Normal,Qopt_devselect4,Qv2_joint_4,"0.0024 [0.0014, 0.0034]",0.0006,0.00
+Stress,P2TreeM,P0M,"-0.0329 [-0.0341, -0.0317]",-0.0041,Not applicable
+Stress,P2TreeM,P1M,"0.0028 [0.0024, 0.0031]",0.0002,Not applicable
+Stress,P2TreeT,P0T,"-0.0344 [-0.0356, -0.0332]",-0.0042,Not applicable
+Stress,P2TreeT,P1T,"0.0029 [0.0025, 0.0033]",0.0003,Not applicable
+Stress,Qopt_positive4,Qv2_none,"0.0019 [0.0008, 0.0031]",0.0001,3.52
+Stress,Qopt_positive4,Qv2_joint_4,"0.0014 [0.0008, 0.0019]",0.0003,3.52
+Stress,Qopt_devselect4,Qv2_none,"0.0019 [0.0008, 0.0031]",0.0001,3.52
+Stress,Qopt_devselect4,Qv2_joint_4,"0.0014 [0.0008, 0.0019]",0.0003,3.52

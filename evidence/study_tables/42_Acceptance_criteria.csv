@@ -1,0 +1,13 @@
+﻿Evaluation sample,Method,Allocation method,Minimum gain over three references,Minimum lower bound over legacy references,Maximum cost upper bound,Minimum lower bound over strong references,Service change lower bound pp,Harm share upper bound %,Maximum equipment violations,Overall decision
+Normal confirmation,Case selector and six-hour reference mixture,Expected allocation,0.132188622664503,0.126202257805727,0.019393563570675,0.022673446869828,-0.071287084508826,17.09785320140697,0,Passed
+Normal confirmation,Case selector and six-hour reference mixture,24 randomized allocations,0.131377740511787,0.125262274057505,0.019187210228684,0.021848802510099,-0.073742336697049,17.1477355486081,0,Passed
+Normal confirmation,First policy and four-hour tariff mixture,Expected allocation,0.112189456689816,0.107485723856268,0.01610621976073,-0.000129562350771,0.063757838765424,14.628387082365002,0,Below threshold
+Normal confirmation,First policy and four-hour tariff mixture,24 randomized allocations,0.111683586625931,0.106790198835551,0.016119815613162,-0.000838361411069,0.058689117431641,14.672013506477262,0,Below threshold
+Normal confirmation,Final policy with cost margin,Expected allocation,0.143314433490604,0.137945394320655,0.018182272993377,0.031346755095582,0.208745862189163,17.05326779954418,0,Passed
+Normal confirmation,Final policy with cost margin,24 randomized allocations,0.143835137662164,0.138319427956181,0.01816426867146,0.031812023379607,0.208309550344208,17.042261288489822,0,Passed
+Stress,Case selector and six-hour reference mixture,Expected allocation,0.126135941292375,0.116003352028028,0.020478964841609,0.016475136713517,-0.004376729329428,16.375735812717014,0,Below threshold
+Stress,Case selector and six-hour reference mixture,24 randomized allocations,0.1262753933988,0.115982151679701,0.020464767469283,0.016340567692825,-0.001614888509115,16.37263757211191,0,Below threshold
+Stress,First policy and four-hour tariff mixture,Expected allocation,0.108964536774915,0.100739824316308,0.017508791340541,-0.005257088589037,0.154126236319732,13.994619996759727,0,Below threshold
+Stress,First policy and four-hour tariff mixture,24 randomized allocations,0.108633634148495,0.099943546175239,0.017415968980448,-0.005861065718106,0.151401095920139,14.03339527271412,0,Below threshold
+Stress,Final policy with cost margin,Expected allocation,0.138354841614983,0.129133382774736,0.01862452264398,0.024666086035816,0.295816156703622,16.34257051162812,0,Passed
+Stress,Final policy with cost margin,24 randomized allocations,0.139173179120807,0.129494682933499,0.01869831187581,0.025280188798748,0.286073331479672,16.34935661598488,0,Passed

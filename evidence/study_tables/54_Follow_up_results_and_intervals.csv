@@ -1,0 +1,194 @@
+﻿index,study,condition,evidence,policy,baseline,metric,n,estimate,ci95_low,ci95_high,unit,n_unit
+0,1,test,paired simulation,old38,fixed_H_0.735,unmet_reduction,160,0.0608134008524775,0.0529911111475837,0.069049051286068,kWh/session,panel
+1,1,test,paired simulation,old38,fixed_H_0.735,cost_increase,160,0.012501970518132,0.0103323528626254,0.0147265436976089,USD/vehicle,panel
+2,1,test,paired simulation,old38,old38,unmet_reduction,160,0.0,0.0,0.0,kWh/session,panel
+3,1,test,paired simulation,38|dispH|k5_day1|0,fixed_H_0.735,unmet_reduction,160,0.0482820891243648,0.0403997057771608,0.0564968641202529,kWh/session,panel
+4,1,test,paired simulation,38|dispH|k5_day1|0,fixed_H_0.735,cost_increase,160,0.0086566526949823,0.0066417989916742,0.0108024596609873,USD/vehicle,panel
+5,1,test,paired simulation,38|dispH|k5_day1|0,old38,unmet_reduction,160,-0.0125313117281127,-0.0178795256670587,-0.0074937498473615,kWh/session,panel
+6,1,test,paired simulation,38|dispH|k1|0.05,fixed_H_0.735,unmet_reduction,160,0.0475987892194684,0.0400137268547315,0.0554971462581866,kWh/session,panel
+7,1,test,paired simulation,38|dispH|k1|0.05,fixed_H_0.735,cost_increase,160,0.008916039759785,0.0070613283720669,0.0108412417558131,USD/vehicle,panel
+8,1,test,paired simulation,38|dispH|k1|0.05,old38,unmet_reduction,160,-0.0132146116330091,-0.0179780482108968,-0.0084845254306287,kWh/session,panel
+9,1,test,paired simulation,38|valueHP|k5|0,fixed_H_0.735,unmet_reduction,160,0.0744598877081014,0.0654530637170599,0.0843133595400417,kWh/session,panel
+10,1,test,paired simulation,38|valueHP|k5|0,fixed_H_0.735,cost_increase,160,0.0162726420840492,0.0139892636250945,0.0187344879213587,USD/vehicle,panel
+11,1,test,paired simulation,38|valueHP|k5|0,old38,unmet_reduction,160,0.0136464868556238,0.0076377749030218,0.0200680297802076,kWh/session,panel
+12,1,stress,paired simulation,old38,fixed_H_0.735,unmet_reduction,48,0.0564976528152217,0.0404189429181907,0.0727215438370874,kWh/session,panel
+13,1,stress,paired simulation,old38,fixed_H_0.735,cost_increase,48,0.0128012549916718,0.008233460552672,0.0171163988721204,USD/vehicle,panel
+14,1,stress,paired simulation,old38,old38,unmet_reduction,48,0.0,0.0,0.0,kWh/session,panel
+15,1,stress,paired simulation,38|dispH|k5_day1|0,fixed_H_0.735,unmet_reduction,48,0.0394297005986448,0.0236827839817167,0.0556998334261009,kWh/session,panel
+16,1,stress,paired simulation,38|dispH|k5_day1|0,fixed_H_0.735,cost_increase,48,0.0081917202461987,0.0040687724788076,0.0124324609570057,USD/vehicle,panel
+17,1,stress,paired simulation,38|dispH|k5_day1|0,old38,unmet_reduction,48,-0.0170679522165769,-0.0274971338812554,-0.0064928472109508,kWh/session,panel
+18,1,stress,paired simulation,38|dispH|k1|0.05,fixed_H_0.735,unmet_reduction,48,0.0507897220388821,0.037606454178194,0.0646807091254625,kWh/session,panel
+19,1,stress,paired simulation,38|dispH|k1|0.05,fixed_H_0.735,cost_increase,48,0.0115158385869577,0.0076930761016553,0.0153420600448232,USD/vehicle,panel
+20,1,stress,paired simulation,38|dispH|k1|0.05,old38,unmet_reduction,48,-0.0057079307763395,-0.0168781646339664,0.0057072199150704,kWh/session,panel
+21,1,stress,paired simulation,38|valueHP|k5|0,fixed_H_0.735,unmet_reduction,48,0.0765813879876809,0.0574711097756663,0.0957071249603976,kWh/session,panel
+22,1,stress,paired simulation,38|valueHP|k5|0,fixed_H_0.735,cost_increase,48,0.0195543496217646,0.0140571169991483,0.0251598306341141,USD/vehicle,panel
+23,1,stress,paired simulation,38|valueHP|k5|0,old38,unmet_reduction,48,0.0200837351724592,0.0056818793946553,0.0347602478976289,kWh/session,panel
+24,2,test,paired simulation,fixed,fixed_H_0.735,unmet_reduction,160,0.0,0.0,0.0,kWh/session,panel
+25,2,test,paired simulation,fixed,fixed_H_0.735,cost_increase,160,0.0,0.0,0.0,USD/vehicle,panel
+26,2,test,paired simulation,fixed,old38,unmet_reduction,160,-0.0541249176040084,-0.0617757453070726,-0.0466879982087822,kWh/session,panel
+27,2,test,paired simulation,fixed,old38,harm_rate_difference,160,-0.1854024251302083,-0.1897157287597656,-0.1811400858561197,fraction,panel
+28,2,test,paired simulation,old38,fixed_H_0.735,unmet_reduction,160,0.0541249176040084,0.0466879982087822,0.0617757453070726,kWh/session,panel
+29,2,test,paired simulation,old38,fixed_H_0.735,cost_increase,160,0.0097150717612516,0.0078222095865274,0.0116454847338094,USD/vehicle,panel
+30,2,test,paired simulation,old38,old38,unmet_reduction,160,0.0,0.0,0.0,kWh/session,panel
+31,2,test,paired simulation,old38,old38,harm_rate_difference,160,0.0,0.0,0.0,fraction,panel
+32,2,test,paired simulation,old26,fixed_H_0.735,unmet_reduction,160,0.0534004303027072,0.0459670993740071,0.0611160570838705,kWh/session,panel
+33,2,test,paired simulation,old26,fixed_H_0.735,cost_increase,160,0.0098136605544653,0.007930799740969,0.0117371998789321,USD/vehicle,panel
+34,2,test,paired simulation,old26,old38,unmet_reduction,160,-0.0007244873013011,-0.0013420280239838,-0.0001316333832471,kWh/session,panel
+35,2,test,paired simulation,old26,old38,harm_rate_difference,160,-0.0006164550781249,-0.0009582519531249,-0.0003133138020833,fraction,panel
+36,2,test,paired simulation,protect,fixed_H_0.735,unmet_reduction,160,0.0448502241920717,0.0384455006434134,0.0516062071575865,kWh/session,panel
+37,2,test,paired simulation,protect,fixed_H_0.735,cost_increase,160,0.0075941455171147,0.0059357499142763,0.0093760978843146,USD/vehicle,panel
+38,2,test,paired simulation,protect,old38,unmet_reduction,160,-0.0092746934119366,-0.0137486867039706,-0.0049142761403227,kWh/session,panel
+39,2,test,paired simulation,protect,old38,harm_rate_difference,160,-0.1119893391927083,-0.1179955546061198,-0.1059385681152343,fraction,panel
+40,2,test,paired simulation,efficient,fixed_H_0.735,unmet_reduction,160,0.0682669224593013,0.0583044692465401,0.0780558905063654,kWh/session,panel
+41,2,test,paired simulation,efficient,fixed_H_0.735,cost_increase,160,0.0135639524625109,0.0107842049062689,0.0162947710956941,USD/vehicle,panel
+42,2,test,paired simulation,efficient,old38,unmet_reduction,160,0.0141420048552928,0.0080477637767974,0.0201664091473994,kWh/session,panel
+43,2,test,paired simulation,efficient,old38,harm_rate_difference,160,0.0264017740885416,0.0216710408528645,0.0313236490885416,fraction,panel
+44,2,test,paired simulation,efficiency_mix,fixed_H_0.735,unmet_reduction,160,0.0564178624271068,0.0484408319207148,0.0641707457193182,kWh/session,panel
+45,2,test,paired simulation,efficiency_mix,fixed_H_0.735,cost_increase,160,0.0105798325160005,0.008566184213755,0.0126097387100909,USD/vehicle,panel
+46,2,test,paired simulation,efficiency_mix,old38,unmet_reduction,160,0.0022929448230983,-0.0005211546255026,0.0053092311018386,kWh/session,panel
+47,2,test,paired simulation,efficiency_mix,old38,harm_rate_difference,160,0.0053873697916666,0.0026346333821614,0.008396504720052,fraction,panel
+48,2,test,paired simulation,harm_capped_mix,fixed_H_0.735,unmet_reduction,160,0.054978386735015,0.0465775442195276,0.0635053112557512,kWh/session,panel
+49,2,test,paired simulation,harm_capped_mix,fixed_H_0.735,cost_increase,160,0.0102218935084554,0.0078790979075373,0.0125671136312847,USD/vehicle,panel
+50,2,test,paired simulation,harm_capped_mix,old38,unmet_reduction,160,0.0008534691310066,-0.0047358005652355,0.0063539685462714,kWh/session,panel
+51,2,test,paired simulation,harm_capped_mix,old38,harm_rate_difference,160,-0.0377583821614583,-0.0495478312174479,-0.0261227416992187,fraction,panel
+52,2,test,paired simulation,forceP0,fixed_H_0.735,unmet_reduction,160,0.0682669224593013,0.0583044692465401,0.0780558905063654,kWh/session,panel
+53,2,test,paired simulation,forceP0,fixed_H_0.735,cost_increase,160,0.0135639524625109,0.0107842049062689,0.0162947710956941,USD/vehicle,panel
+54,2,test,paired simulation,forceP0,old38,unmet_reduction,160,0.0141420048552928,0.0080477637767974,0.0201664091473994,kWh/session,panel
+55,2,test,paired simulation,forceP0,old38,harm_rate_difference,160,0.0264017740885416,0.0216710408528645,0.0313236490885416,fraction,panel
+56,2,test,paired simulation,forceP1,fixed_H_0.735,unmet_reduction,160,0.0644726490037137,0.0546216824985781,0.0742761588965039,kWh/session,panel
+57,2,test,paired simulation,forceP1,fixed_H_0.735,cost_increase,160,0.0124921390930987,0.0097757038435316,0.0152804483375025,USD/vehicle,panel
+58,2,test,paired simulation,forceP1,old38,unmet_reduction,160,0.0103477313997052,0.0040683875945901,0.0165184177389786,kWh/session,panel
+59,2,test,paired simulation,forceP1,old38,harm_rate_difference,160,0.0316874186197916,0.0269464619954427,0.0363751729329427,fraction,panel
+60,2,test,paired simulation,forceP2,fixed_H_0.735,unmet_reduction,160,0.060186859453741,0.0505195964751257,0.0701174168704722,kWh/session,panel
+61,2,test,paired simulation,forceP2,fixed_H_0.735,cost_increase,160,0.0111248779595132,0.0083418181742676,0.0139519523451436,USD/vehicle,panel
+62,2,test,paired simulation,forceP2,old38,unmet_reduction,160,0.0060619418497326,-0.0005976437887208,0.0126345827980103,kWh/session,panel
+63,2,test,paired simulation,forceP2,old38,harm_rate_difference,160,0.0384134928385416,0.0336445109049479,0.043320821126302,fraction,panel
+64,2,test,paired simulation,forceP4,fixed_H_0.735,unmet_reduction,160,0.0331296136101816,0.024132200652329,0.0416277350800333,kWh/session,panel
+65,2,test,paired simulation,forceP4,fixed_H_0.735,cost_increase,160,0.0069957334836078,0.0044799425136406,0.0094167662067601,USD/vehicle,panel
+66,2,test,paired simulation,forceP4,old38,unmet_reduction,160,-0.0209953039938267,-0.0277590315099462,-0.0147532664837323,kWh/session,panel
+67,2,test,paired simulation,forceP4,old38,harm_rate_difference,160,0.0535929361979166,0.0485533650716145,0.0587200419108073,fraction,panel
+68,2,stress,paired simulation,fixed,fixed_H_0.735,unmet_reduction,64,0.0,0.0,0.0,kWh/session,panel
+69,2,stress,paired simulation,fixed,fixed_H_0.735,cost_increase,64,0.0,0.0,0.0,USD/vehicle,panel
+70,2,stress,paired simulation,fixed,old38,unmet_reduction,64,-0.0660054208051389,-0.0781109797655205,-0.0544816231627451,kWh/session,panel
+71,2,stress,paired simulation,fixed,old38,harm_rate_difference,64,-0.1836140950520833,-0.1901452382405598,-0.1768951416015625,fraction,panel
+72,2,stress,paired simulation,old38,fixed_H_0.735,unmet_reduction,64,0.0660054208051389,0.0544816231627451,0.0781109797655205,kWh/session,panel
+73,2,stress,paired simulation,old38,fixed_H_0.735,cost_increase,64,0.016775894754737,0.0130998207390125,0.0206661030509834,USD/vehicle,panel
+74,2,stress,paired simulation,old38,old38,unmet_reduction,64,0.0,0.0,0.0,kWh/session,panel
+75,2,stress,paired simulation,old38,old38,harm_rate_difference,64,0.0,0.0,0.0,fraction,panel
+76,2,stress,paired simulation,old26,fixed_H_0.735,unmet_reduction,64,0.0650793824127499,0.053565870092265,0.0772626981978601,kWh/session,panel
+77,2,stress,paired simulation,old26,fixed_H_0.735,cost_increase,64,0.016744779557627,0.0130381640020176,0.0206536423875917,USD/vehicle,panel
+78,2,stress,paired simulation,old26,old38,unmet_reduction,64,-0.000926038392389,-0.0020230767493466,0.0001771873450923,kWh/session,panel
+79,2,stress,paired simulation,old26,old38,harm_rate_difference,64,-0.0005289713541666,-0.0011850992838541,2.5431315104167843e-05,fraction,panel
+80,2,stress,paired simulation,protect,fixed_H_0.735,unmet_reduction,64,0.0556198316444933,0.0443343079526913,0.0673653145558723,kWh/session,panel
+81,2,stress,paired simulation,protect,fixed_H_0.735,cost_increase,64,0.0118285772686436,0.0085901343464526,0.0153261906252048,USD/vehicle,panel
+82,2,stress,paired simulation,protect,old38,unmet_reduction,64,-0.0103855891606456,-0.0174486183548477,-0.0034304594472981,kWh/session,panel
+83,2,stress,paired simulation,protect,old38,harm_rate_difference,64,-0.1016591389973958,-0.1095836639404296,-0.0937594095865885,fraction,panel
+84,2,stress,paired simulation,efficient,fixed_H_0.735,unmet_reduction,64,0.0834703557239743,0.067710090580871,0.0992627809511191,kWh/session,panel
+85,2,stress,paired simulation,efficient,fixed_H_0.735,cost_increase,64,0.0178123246864526,0.0130199748168615,0.0226322317603768,USD/vehicle,panel
+86,2,stress,paired simulation,efficient,old38,unmet_reduction,64,0.0174649349188353,0.0073631635011563,0.027102221620103,kWh/session,panel
+87,2,stress,paired simulation,efficient,old38,harm_rate_difference,64,0.0327402750651041,0.0246728261311848,0.0407057444254557,fraction,panel
+88,2,stress,paired simulation,efficiency_mix,fixed_H_0.735,unmet_reduction,64,0.0705782232878344,0.0573426990132913,0.0840451661348714,kWh/session,panel
+89,2,stress,paired simulation,efficiency_mix,fixed_H_0.735,cost_increase,64,0.0164845615228819,0.0123576388783424,0.0207744945209131,USD/vehicle,panel
+90,2,stress,paired simulation,efficiency_mix,old38,unmet_reduction,64,0.0045728024826954,-0.0009858054447571,0.0099091951743276,kWh/session,panel
+91,2,stress,paired simulation,efficiency_mix,old38,harm_rate_difference,64,0.0068511962890625,0.0028532663981119,0.011612319946289,fraction,panel
+92,2,stress,paired simulation,harm_capped_mix,fixed_H_0.735,unmet_reduction,64,0.0704802195855026,0.0561793456857068,0.0846022824297013,kWh/session,panel
+93,2,stress,paired simulation,harm_capped_mix,fixed_H_0.735,cost_increase,64,0.0148220987999546,0.0106475633931812,0.0190821644994025,USD/vehicle,panel
+94,2,stress,paired simulation,harm_capped_mix,old38,unmet_reduction,64,0.0044747987803636,-0.0048425232630676,0.0135074639457333,kWh/session,panel
+95,2,stress,paired simulation,harm_capped_mix,old38,harm_rate_difference,64,-0.0288441975911458,-0.048233159383138,-0.01031494140625,fraction,panel
+96,2,stress,paired simulation,forceP0,fixed_H_0.735,unmet_reduction,64,0.0834703557239743,0.067710090580871,0.0992627809511191,kWh/session,panel
+97,2,stress,paired simulation,forceP0,fixed_H_0.735,cost_increase,64,0.0178123246864526,0.0130199748168615,0.0226322317603768,USD/vehicle,panel
+98,2,stress,paired simulation,forceP0,old38,unmet_reduction,64,0.0174649349188353,0.0073631635011563,0.027102221620103,kWh/session,panel
+99,2,stress,paired simulation,forceP0,old38,harm_rate_difference,64,0.0327402750651041,0.0246728261311848,0.0407057444254557,fraction,panel
+100,2,stress,paired simulation,forceP1,fixed_H_0.735,unmet_reduction,64,0.0732828088278181,0.058804026195221,0.0882062199886705,kWh/session,panel
+101,2,stress,paired simulation,forceP1,fixed_H_0.735,cost_increase,64,0.0145959067270152,0.0101457056567577,0.0189892475989944,USD/vehicle,panel
+102,2,stress,paired simulation,forceP1,old38,unmet_reduction,64,0.0072773880226792,-0.0027883395150261,0.0170531319421005,kWh/session,panel
+103,2,stress,paired simulation,forceP1,old38,harm_rate_difference,64,0.0401255289713541,0.0307867685953776,0.0491437276204427,fraction,panel
+104,2,stress,paired simulation,forceP2,fixed_H_0.735,unmet_reduction,64,0.0639508303266926,0.0484120953695985,0.0791107795602532,kWh/session,panel
+105,2,stress,paired simulation,forceP2,fixed_H_0.735,cost_increase,64,0.0119061517599032,0.0071925765523329,0.0163717240721814,USD/vehicle,panel
+106,2,stress,paired simulation,forceP2,old38,unmet_reduction,64,-0.0020545904784463,-0.0138507819851404,0.0086542170924113,kWh/session,panel
+107,2,stress,paired simulation,forceP2,old38,harm_rate_difference,64,0.0442454020182291,0.0355730692545572,0.0527294158935546,fraction,panel
+108,2,stress,paired simulation,forceP4,fixed_H_0.735,unmet_reduction,64,0.0407665356824697,0.0260414353290614,0.0552041690846967,kWh/session,panel
+109,2,stress,paired simulation,forceP4,fixed_H_0.735,cost_increase,64,0.0076114081207095,0.0033991301787735,0.0118424251205126,USD/vehicle,panel
+110,2,stress,paired simulation,forceP4,old38,unmet_reduction,64,-0.0252388851226691,-0.0369109025061881,-0.0137642290813389,kWh/session,panel
+111,2,stress,paired simulation,forceP4,old38,harm_rate_difference,64,0.0516459147135416,0.0427092234293619,0.0604464213053385,fraction,panel
+112,site,caltech,recorded prediction,local_update_1,alert_then_update,short4_Brier_reduction,1829,-0.0118788221509142,-0.0175535407541942,-0.0064899296863987,Brier,session
+113,site,caltech,recorded prediction,local_update_1,rolling,short4_Brier_reduction,1829,-0.0118788221509142,-0.0175535407541942,-0.0064899296863987,Brier,session
+114,site,caltech,recorded prediction,local_update_1,unchanged,short4_Brier_reduction,1829,0.0495094403301226,0.0393098387352953,0.0590303065708331,Brier,session
+115,site,caltech,recorded prediction,local_update_1,previous_independent,joint_Brier_reduction,1644,0.1050724763277629,0.0875174735848731,0.1191297170184888,Brier,session
+116,site,caltech,recorded prediction,local_update_1,previous_joint,joint_Brier_reduction,1644,0.1250904786050336,0.1064051797062119,0.1403945462250904,Brier,session
+117,site,jpl,recorded prediction,local_update_1,alert_then_update,short4_Brier_reduction,3086,0.0118419282877955,0.0071602389741255,0.0160974603051739,Brier,session
+118,site,jpl,recorded prediction,local_update_1,rolling,short4_Brier_reduction,3086,0.0119139737443973,0.0069665999178072,0.0165162507037782,Brier,session
+119,site,jpl,recorded prediction,local_update_1,unchanged,short4_Brier_reduction,3086,0.0113801419269411,0.0066442410623413,0.0157287547660067,Brier,session
+120,site,jpl,recorded prediction,local_update_0.5,previous_independent,joint_Brier_reduction,2948,0.0030468124836634,0.0021544193817476,0.0039063859691394,Brier,session
+121,site,jpl,recorded prediction,local_update_0.5,previous_joint,joint_Brier_reduction,2948,0.0030665389987765,0.0022109127325798,0.003935117230357,Brier,session
+122,site,caltech,recorded prediction,asof_0min,clock,joint_Brier_reduction,1644,0.114737731044394,0.1000702136972199,0.1288943226350884,Brier,session
+123,site,caltech,recorded prediction,asof_5min,clock,joint_Brier_reduction,1638,0.145967842453291,0.1348737467520821,0.1566895428498127,Brier,session
+124,site,caltech,recorded prediction,asof_15min,clock,joint_Brier_reduction,1602,0.1445018343685172,0.1334587925587318,0.1554622081008969,Brier,session
+125,site,caltech,simulator profile,site_prob_0.05,zero,unmet_reduction,160,-0.0407218261999226,-0.0437583056471925,-0.0378095306816164,kWh/session,panel
+126,site,caltech,simulator profile,site_prob_0.15,zero,unmet_reduction,160,-0.1201399116226486,-0.1264819510143183,-0.1135379558869793,kWh/session,panel
+127,site,caltech,simulator profile,site_prob_0.3,zero,unmet_reduction,160,-0.2304124716483305,-0.2401066171963023,-0.2209377187259802,kWh/session,panel
+128,site,jpl,simulator profile,site_prob_0.05,zero,unmet_reduction,160,-0.061033878305327,-0.0643524178087041,-0.0575969956824776,kWh/session,panel
+129,site,jpl,simulator profile,site_prob_0.15,zero,unmet_reduction,160,-0.1743907469378452,-0.1820096344680911,-0.16682992591489,kWh/session,panel
+130,site,jpl,simulator profile,site_prob_0.3,zero,unmet_reduction,160,-0.3164837478570157,-0.3282614715727857,-0.304956097703359,kWh/session,panel
+131,historical,caltech,record-driven simulated control,0min_zero_0.0,zero,unmet_reduction,1644,0.0,0.0,0.0,kWh/session,session
+132,historical,caltech,record-driven simulated control,0min_zero_0.0,zero,cost_increase,1644,0.0,0.0,0.0,USD/vehicle,session
+133,historical,caltech,record-driven simulated control,0min_request_0.25,zero,unmet_reduction,1644,0.7684228679501734,0.616008953119935,0.930026723969593,kWh/session,session
+134,historical,caltech,record-driven simulated control,0min_request_0.25,zero,cost_increase,1644,0.1474650309756866,0.1167866530175811,0.1829109441484943,USD/vehicle,session
+135,historical,caltech,record-driven simulated control,0min_request_0.5,zero,unmet_reduction,1644,1.2596609365518014,1.0052874674250811,1.554361589825747,kWh/session,session
+136,historical,caltech,record-driven simulated control,0min_request_0.5,zero,cost_increase,1644,0.2351121753977943,0.1842524768302113,0.2967965952824823,USD/vehicle,session
+137,historical,caltech,record-driven simulated control,0min_request_1.0,zero,unmet_reduction,1644,1.6608420383131524,1.3058556018713257,2.0688097641212724,kWh/session,session
+138,historical,caltech,record-driven simulated control,0min_request_1.0,zero,cost_increase,1644,0.2905761034851046,0.2188382215099613,0.3736879608895196,USD/vehicle,session
+139,historical,caltech,record-driven simulated control,0min_departure_0.25,zero,unmet_reduction,1644,-0.4694578032060278,-0.5629806770674631,-0.3805276708147269,kWh/session,session
+140,historical,caltech,record-driven simulated control,0min_departure_0.25,zero,cost_increase,1644,-0.1511926524427512,-0.176442459257952,-0.1266670071723714,USD/vehicle,session
+141,historical,caltech,record-driven simulated control,0min_departure_0.5,zero,unmet_reduction,1644,-0.6621174358131248,-0.7815779109883387,-0.5510845484542547,kWh/session,session
+142,historical,caltech,record-driven simulated control,0min_departure_0.5,zero,cost_increase,1644,-0.2046811817277302,-0.2402232827650735,-0.1711178315006741,USD/vehicle,session
+143,historical,caltech,record-driven simulated control,0min_departure_1.0,zero,unmet_reduction,1644,-0.9097407014009498,-1.0553060525502982,-0.7810749416025466,kWh/session,session
+144,historical,caltech,record-driven simulated control,0min_departure_1.0,zero,cost_increase,1644,-0.249795098877991,-0.2948129793805595,-0.208110796134181,USD/vehicle,session
+145,historical,caltech,record-driven simulated control,0min_both_0.25,zero,unmet_reduction,1644,0.5123576256384516,0.3473328722521059,0.6854447505122285,kWh/session,session
+146,historical,caltech,record-driven simulated control,0min_both_0.25,zero,cost_increase,1644,0.0814406551752565,0.0454342274621864,0.120925482402975,USD/vehicle,session
+147,historical,caltech,record-driven simulated control,0min_both_0.5,zero,unmet_reduction,1644,0.8496943425041942,0.5752416971700214,1.1669672112789926,kWh/session,session
+148,historical,caltech,record-driven simulated control,0min_both_0.5,zero,cost_increase,1644,0.1388896090413083,0.0802337855037583,0.2098175476656237,USD/vehicle,session
+149,historical,caltech,record-driven simulated control,0min_both_1.0,zero,unmet_reduction,1644,1.2981293039407948,0.96148897807594,1.7077447544969904,kWh/session,session
+150,historical,caltech,record-driven simulated control,0min_both_1.0,zero,cost_increase,1644,0.2002185743559718,0.1314321052331347,0.2858455337279018,USD/vehicle,session
+151,historical,caltech,record-driven simulated control,5min_request_0.25,zero,unmet_reduction,1644,0.8679937809771584,0.7084002480042015,1.0273896551553463,kWh/session,session
+152,historical,caltech,record-driven simulated control,5min_request_0.25,zero,cost_increase,1644,0.1666953630350258,0.1333290399160683,0.2031210511046592,USD/vehicle,session
+153,historical,caltech,record-driven simulated control,5min_request_0.5,zero,unmet_reduction,1644,1.3933458939856969,1.145892240881465,1.6630661764069976,kWh/session,session
+154,historical,caltech,record-driven simulated control,5min_request_0.5,zero,cost_increase,1644,0.2611925264782125,0.211652468155288,0.3170021121702321,USD/vehicle,session
+155,historical,caltech,record-driven simulated control,5min_request_1.0,zero,unmet_reduction,1644,1.8283449488736416,1.4905942692137424,2.18544744158627,kWh/session,session
+156,historical,caltech,record-driven simulated control,5min_request_1.0,zero,cost_increase,1644,0.3250352822174182,0.2583150229013714,0.3982331993852053,USD/vehicle,session
+157,historical,caltech,record-driven simulated control,5min_departure_0.25,zero,unmet_reduction,1644,-0.5352090865690459,-0.6182935634557837,-0.4479365634528002,kWh/session,session
+158,historical,caltech,record-driven simulated control,5min_departure_0.25,zero,cost_increase,1644,-0.1739467158984369,-0.1957605765462433,-0.1509685288620554,USD/vehicle,session
+159,historical,caltech,record-driven simulated control,5min_departure_0.5,zero,unmet_reduction,1644,-0.7563897329746778,-0.8707280829662294,-0.6492669943748381,kWh/session,session
+160,historical,caltech,record-driven simulated control,5min_departure_0.5,zero,cost_increase,1644,-0.233948680401775,-0.2668459588145456,-0.2040268923580739,USD/vehicle,session
+161,historical,caltech,record-driven simulated control,5min_departure_1.0,zero,unmet_reduction,1644,-0.9921150723189964,-1.119757301057576,-0.8762528036089602,kWh/session,session
+162,historical,caltech,record-driven simulated control,5min_departure_1.0,zero,cost_increase,1644,-0.2830181848559989,-0.320079501538943,-0.2517272554758101,USD/vehicle,session
+163,historical,caltech,record-driven simulated control,5min_both_0.25,zero,unmet_reduction,1644,0.5730805885419998,0.400294189169938,0.7449089118639628,kWh/session,session
+164,historical,caltech,record-driven simulated control,5min_both_0.25,zero,cost_increase,1644,0.0902438058103504,0.0512449376788245,0.1291009891366999,USD/vehicle,session
+165,historical,caltech,record-driven simulated control,5min_both_0.5,zero,unmet_reduction,1644,0.9037311138197872,0.6255275524696415,1.1977088100203963,kWh/session,session
+166,historical,caltech,record-driven simulated control,5min_both_0.5,zero,cost_increase,1644,0.145989908053568,0.085986565131849,0.2138041092858066,USD/vehicle,session
+167,historical,caltech,record-driven simulated control,5min_both_1.0,zero,unmet_reduction,1644,1.434628601410694,1.0936110469097746,1.81579044123728,kWh/session,session
+168,historical,caltech,record-driven simulated control,5min_both_1.0,zero,cost_increase,1644,0.2200503669995167,0.1490415093594436,0.3016300342887827,USD/vehicle,session
+169,historical,caltech,record-driven simulated control,15min_request_0.25,zero,unmet_reduction,1644,0.8303226479723844,0.6735872742796853,0.9889944773670492,kWh/session,session
+170,historical,caltech,record-driven simulated control,15min_request_0.25,zero,cost_increase,1644,0.1585514308918213,0.1259395500835719,0.1938723214512312,USD/vehicle,session
+171,historical,caltech,record-driven simulated control,15min_request_0.5,zero,unmet_reduction,1644,1.326758901988959,1.0788611901383842,1.598897301906462,kWh/session,session
+172,historical,caltech,record-driven simulated control,15min_request_0.5,zero,cost_increase,1644,0.2483411592874466,0.1986183383920275,0.3050024119075593,USD/vehicle,session
+173,historical,caltech,record-driven simulated control,15min_request_1.0,zero,unmet_reduction,1644,1.7503833101531003,1.41290167731018,2.1101351181496417,kWh/session,session
+174,historical,caltech,record-driven simulated control,15min_request_1.0,zero,cost_increase,1644,0.3116288209236157,0.2447339574707386,0.3846577049399209,USD/vehicle,session
+175,historical,caltech,record-driven simulated control,15min_departure_0.25,zero,unmet_reduction,1644,-0.4747653117431069,-0.5531864880744322,-0.3916149338840162,kWh/session,session
+176,historical,caltech,record-driven simulated control,15min_departure_0.25,zero,cost_increase,1644,-0.1529197085507069,-0.1734146624057545,-0.1320930504138247,USD/vehicle,session
+177,historical,caltech,record-driven simulated control,15min_departure_0.5,zero,unmet_reduction,1644,-0.6687205828696106,-0.770557200278412,-0.5688639028203493,kWh/session,session
+178,historical,caltech,record-driven simulated control,15min_departure_0.5,zero,cost_increase,1644,-0.2032899755597911,-0.2326565930145211,-0.1770760948914054,USD/vehicle,session
+179,historical,caltech,record-driven simulated control,15min_departure_1.0,zero,unmet_reduction,1644,-0.8775956054791958,-0.9927225180000282,-0.770843904862745,kWh/session,session
+180,historical,caltech,record-driven simulated control,15min_departure_1.0,zero,cost_increase,1644,-0.2473137646056643,-0.2808301387365407,-0.2196718845850914,USD/vehicle,session
+181,historical,caltech,record-driven simulated control,15min_both_0.25,zero,unmet_reduction,1644,0.5626209835360835,0.3897183792102524,0.7311919615065273,kWh/session,session
+182,historical,caltech,record-driven simulated control,15min_both_0.25,zero,cost_increase,1644,0.0897150271396013,0.0515100007539293,0.1280724614159377,USD/vehicle,session
+183,historical,caltech,record-driven simulated control,15min_both_0.5,zero,unmet_reduction,1644,0.8762946549807468,0.6023185507918477,1.1671362007524666,kWh/session,session
+184,historical,caltech,record-driven simulated control,15min_both_0.5,zero,cost_increase,1644,0.14275920056719,0.0837977310674493,0.2088158579397346,USD/vehicle,session
+185,historical,caltech,record-driven simulated control,15min_both_1.0,zero,unmet_reduction,1644,1.3962266973287782,1.062904139808322,1.7783457715886286,kWh/session,session
+186,historical,caltech,record-driven simulated control,15min_both_1.0,zero,cost_increase,1644,0.218724472027929,0.1500460707829674,0.2985632491526628,USD/vehicle,session
+187,2_secondary,test,paired simulation,efficient_26,efficient_38,unmet_increase,160,-0.0001792510662656,-0.0006658083368845,0.0001972706294189,kWh/session,panel
+188,2_secondary,test,paired simulation,protect_26,protect_38,unmet_increase,160,0.0005189743134581,-0.0001001991922281,0.0011307492956073,kWh/session,panel
+189,2_secondary,test,paired simulation,old38_26,old38_38,unmet_increase,160,0.0007244873013011,0.0001316333832471,0.0013420280239838,kWh/session,panel
+190,2_secondary,stress,paired simulation,efficient_26,efficient_38,unmet_increase,64,0.0001682406302321,-0.0005248507307275,0.0009090287877737,kWh/session,panel
+191,2_secondary,stress,paired simulation,protect_26,protect_38,unmet_increase,64,0.0012161576056794,-0.0001266187037835,0.0027184497049682,kWh/session,panel
+192,2_secondary,stress,paired simulation,old38_26,old38_38,unmet_increase,64,0.000926038392389,-0.0001771873450923,0.0020230767493466,kWh/session,panel

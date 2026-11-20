@@ -1,0 +1,7086 @@
+{
+  "project": "TwinResolve",
+  "title_ko": "차량 충전 예측·제어·조회 실험 등록표",
+  "version": "1.0",
+  "date": "2026-11-20",
+  "stage": "design_only",
+  "counting_unit_ko": "한 행은 연구군·환경·방법 조합 또는 보관 결과 한 묶음의 재현 과제다. 시드·차량·부트스트랩·평가 지표·별도 차이 분석은 행 수에 더하지 않는다. 같은 궤적은 재사용한다.",
+  "counts": {
+    "families": 15,
+    "registered_cells": 487,
+    "listed_contrasts_including_secondary": 46,
+    "formal_test_families": {
+      "full_12": 12,
+      "factor_10": 10,
+      "component_12": 12
+    },
+    "cells_by_status": {
+      "archived_replay": 6,
+      "planned": 343,
+      "conditional_data": 136,
+      "conditional_prospective": 2
+    }
+  },
+  "cohorts": {
+    "archive": "known historical data; reproduction only",
+    "synth": {
+      "train_panels_per_regime": 1024,
+      "development_panels_per_regime": 256,
+      "calibration_panels_per_regime": 256,
+      "new_test_min_panels_per_regime": 512,
+      "cases_per_panel": 8,
+      "future_days_per_case": 2,
+      "vehicles_per_day": 8,
+      "sample_size_freeze": "after development variance calculation, before test generation",
+      "paired_panel_bootstrap_draws": 10000,
+      "seed_namespace": "TwinResolve/protocol/2026-11-20/v1"
+    },
+    "field": {
+      "new_time_week_fraction": [
+        0.6,
+        0.15,
+        0.1,
+        0.15
+      ],
+      "partition": [
+        "train",
+        "dev",
+        "cal",
+        "test"
+      ],
+      "historical_test_current_events": 53,
+      "historical_test_role": "reference only",
+      "model_seeds": [
+        17,
+        43,
+        97
+      ],
+      "additional_seed_sensitivity": [
+        131,
+        211
+      ],
+      "archive_trace_commit": "abb7cf15cc7108913e965d4375cc7270d532b65f",
+      "site_transfer": "entire new site held out; only source train/dev/cal in zero-shot comparison",
+      "extended_horizons_s": [
+        60,
+        120,
+        300
+      ],
+      "early_horizons_s": [
+        4,
+        12,
+        24
+      ],
+      "stable_new_pilot_seconds_factual": 24,
+      "sustained_energy_cohort_seconds": 300,
+      "trial_grid_configs_per_method_max": 20,
+      "max_epochs": 120,
+      "patience_epochs": 23,
+      "nonlinear_param_matching_within_fraction": 0.1
+    },
+    "pulse_and_pair_query": {
+      "pulse_train_or_dev_cases": 4096,
+      "query_dev_cases": 6000,
+      "independent_test_cases_per_regime": 8192
+    },
+    "synthetic_panels_note": "Every policy shares the same exogenous episodes. Simulated meter and residual demand remain policy-specific."
+  },
+  "shared_interfaces": {
+    "query_budget": "4 archive bundles / 8 cases in the main matched design",
+    "query_bundle": "one case and one prespecified channel, identical data payload and deadline for the four factorial arms",
+    "optional_local_offers_per_day": 4,
+    "base_replan_minutes": 5,
+    "matched_lookahead_hours": 6,
+    "heldout_control_information": "observable past only; online policy never receives realized future or another policy’s meter trace",
+    "operating_metrics": [
+      "kWh_unmet_per_session",
+      "USD_incremental_per_session",
+      "service_rate",
+      "harm_above_0.1kWh",
+      "mean_worst_decile_signed_harm_kWh",
+      "raw_and_issued_violations",
+      "p50_p95_p99_wall_ms",
+      "deadline_fallback_rate"
+    ],
+    "matched_forecast_scenarios": 32,
+    "cost_grid_mu_kWh_per_USD": [
+      0,
+      0.5,
+      1,
+      2,
+      5,
+      10
+    ],
+    "harm_grid_lambda": [
+      0,
+      0.25,
+      1,
+      2
+    ],
+    "release_control_reference": "frozen H0735 service",
+    "local_learning_reference": "maintain the base plan on the same latent fleet",
+    "primary_solve_seconds": 5,
+    "sensitivity_solve_seconds": [
+      1,
+      30
+    ],
+    "fallback": "revalidate previous feasible instruction, otherwise issue feasible off command",
+    "end_to_end_full_operating_point": "frozen before new test; public native objectives also reported separately"
+  },
+  "interpretation": {
+    "P0": "calibrated direction-dependent physical current model",
+    "P1": "PHT dual-clock LSTM with directional current residuals",
+    "M": "same-objective online MPC adapted from the ASA framework",
+    "T": "same base schedule plus menu-based TwinResolve reevaluation on up to four preassigned opportunities",
+    "positive_gain": "comparator unmet kWh minus candidate unmet kWh",
+    "positive_incremental_cost": "candidate cost minus comparator cost",
+    "online_oracle_access": "small-world online exact solver has the same observations and prior; perfect foresight in O is a separate diagnostic",
+    "data_conditional": "days without the required fields are audited; unsupported factual endpoints receive a missing status"
+  },
+  "release_protocol": {
+    "archived_fixed_threshold_kWh": 0.1,
+    "additional_USD_upper_limit": 0.02,
+    "issued_constraint_violations_required": 0,
+    "component_harm_reference": "in A, only the calibration set selects thresholds to match either intervention rate or harm rate",
+    "analysis_unit": "synthetic panel, field site-week or randomized block",
+    "new_test_data_fit": false,
+    "normal_and_stress_are_both_reported": true,
+    "joint_multiplicity": "Holm across 34 named simulation hypotheses; two-sided interactions, other direction contrasts one-sided",
+    "corrected_inference_draws": 50000,
+    "sim_planning_min_detectable_gain_kWh_per_session": 0.01,
+    "field_planning_min_detectable_MAE_A": 0.1,
+    "planned_power": 0.8,
+    "original_cost_upper": "upper endpoint of two-sided 95 percent interval; also simultaneous upper bounds for 12 operating claims",
+    "field_primary": "lstmDualABC vs physical on newly held-out chronological weeks; unseen-site generalization reported separately",
+    "field_cluster": "week with equal session weights; 2- and 4-week block sensitivities",
+    "same_rate_caliper_absolute": 0.01,
+    "legacy_service_thresholds": {
+      "min_service_rate_change_vs_4h_pp": -0.15,
+      "max_harm_rate_vs_4h": 0.18,
+      "min_legacy_gain_kWh": 0.1,
+      "positive_lower_bound_vs_each_6h": true
+    }
+  },
+  "families": {
+    "R": {
+      "title_ko": "보관 결과 재현",
+      "study_population": "기존 입력과 코드의 명시된 버전",
+      "endpoints": "원래 단위의 수치 일치와 예측 배열 일치",
+      "registered_cells": 6
+    },
+    "K": {
+      "title_ko": "공개 구현 동등성",
+      "study_population": "공개 ACN 예제와 소형 해석 문제",
+      "endpoints": "실행 가능성, 목적값, 첫 지시와 동률 여부",
+      "registered_cells": 9
+    },
+    "F": {
+      "title_ko": "현장 전류 예측 및 5분 에너지 연결",
+      "study_population": "지시·실측이 함께 있는 미노출 기간 또는 별도 사이트",
+      "endpoints": "세션 평균 MAE(A), 시점별 MAE, 실측 적분 구간의 5분 오차, 피복률",
+      "registered_cells": 32
+    },
+    "B": {
+      "title_ko": "차량군 운영과 예측기·제어기 2×2",
+      "study_population": "동결한 신규 정상·스트레스 패널과 기존 슬롯 응답",
+      "endpoints": "U, C, 서비스율, 차량 피해·꼬리, 위반, 지연",
+      "registered_cells": 46
+    },
+    "A": {
+      "title_ko": "PHT 이력·행동 ABC·재배분 기회 분해",
+      "study_population": "신규 패널, P0 물리 예측과 동일 후보·기본 계획",
+      "endpoints": "U, 개입률, 피해율, 비용, 피해 꼬리",
+      "registered_cells": 30
+    },
+    "E": {
+      "title_ko": "응답 구간의 확장과 보정",
+      "study_population": "공통 공개 지시가 있는 모의 패널 및 새 실측 자료의 관측 지시",
+      "endpoints": "90% 피복률, 구간 폭, 구간 점수, 모의 행동 후회",
+      "registered_cells": 10
+    },
+    "G": {
+      "title_ko": "설비 그래프와 차량 간 복원",
+      "study_population": "신규 정상 및 위상 혼잡 패널, 동일한 국소 후보",
+      "endpoints": "U, 공동 복원 실패, 피해 꼬리, 계산 지연, 순서 불변성",
+      "registered_cells": 22
+    },
+    "P": {
+      "title_ko": "쌍 펄스의 식별 및 의사결정 가치",
+      "study_population": "기록 길이·고전류 총량·잡음 표본을 공유한 합성 기록",
+      "endpoints": "조건별 지연 식별률, 재배분 방향 오류, 후회(A·슬롯), 관측 지원",
+      "registered_cells": 18
+    },
+    "V": {
+      "title_ko": "두 차량의 기록 조회",
+      "study_population": "차량 두 대·기록 한 묶음, 공통 숨은 상태와 관측 잡음",
+      "endpoints": "가중 후회(A·슬롯), 결정 변경, 마감 전 응답",
+      "registered_cells": 21
+    },
+    "Q": {
+      "title_ko": "차량군의 조회 배분",
+      "study_population": "8사례에 공동 조회 예산, 동결한 P1T와 동일 재배분 기회",
+      "endpoints": "U, C, 순조회가치, 응답·행동 변경, 피해",
+      "registered_cells": 30
+    },
+    "S": {
+      "title_ko": "응답 가정·분포 이동·요금 스트레스",
+      "study_population": "B와 공통 외생 난수를 쓰는 차량군",
+      "endpoints": "U, C, 피해·꼬리, 제약 위반, 2×2 상호작용",
+      "registered_cells": 128
+    },
+    "C": {
+      "title_ko": "비용·피해와 성능의 교환",
+      "study_population": "신규 정상·스트레스 패널, 보정 기간에서 선택한 승수만 사용",
+      "endpoints": "U·C·피해율·최악 10% 손해의 경계",
+      "registered_cells": 24
+    },
+    "O": {
+      "title_ko": "작은 문제의 정확해와 정보 상한",
+      "study_population": "2~4차량·3~8슬롯의 열거 가능한 문제",
+      "endpoints": "동일 정보 해와의 격차, 미래정보의 가치, 완화 하한·실현 가능 상한",
+      "registered_cells": 10
+    },
+    "T": {
+      "title_ko": "사이트 시간기록 재생",
+      "study_population": "Caltech·JPL·NREL의 새 날짜, 사이트별 정보 가용성 확인",
+      "endpoints": "사이트별 일 단위 U·C·서비스, 두 수요 표적, 지원율",
+      "registered_cells": 99
+    },
+    "I": {
+      "title_ko": "전향적 사이트 단위 현장 교차시험",
+      "study_population": "독립 급전선 또는 사이트×무작위 시간 블록",
+      "endpoints": "배정 기준 분석의 실제 서비스·비용·실측 위반",
+      "registered_cells": 2
+    }
+  },
+  "stress_specifications": {
+    "live4N": "정상, 기동 유지·충전 중 상승 4초",
+    "live4S": "스트레스, 기동 유지·충전 중 상승 4초",
+    "live14N": "정상, 기동 유지·충전 중 상승 14초",
+    "live14S": "스트레스, 같은 14초",
+    "wake4N": "정상, 기동 포함 상승 4초",
+    "wake4S": "스트레스, 기동 포함 상승 4초",
+    "smooth": "정상에 연속 1차 응답, 상승 시정수 14초·하강 4초",
+    "price": "정상, 고가 시간 요금만 2배",
+    "capacity": "정상, 상위 급전선 용량 80%",
+    "phase": "정상, 연결 차량의 25%를 가장 혼잡한 한 위상으로 바꿈",
+    "missing": "정상, 전류 측정 25% 누락과 기록당 한 번 60초 연속 누락",
+    "noise": "정상, 계량 전류에 평균 0·표준편차 1A의 독립 정규 잡음",
+    "earlyDemand": "정상, 지정한 25% 차량의 출차 30분 조기 및 요청량 20% 증가",
+    "lateQuery": "정상, 조회 응답 50%가 다음 재배분 기회 뒤 도착",
+    "priceCapacity": "고가 요금 2배·급전선 용량 80% 결합",
+    "phaseMissing": "위상 집중·계량 누락 결합"
+  },
+  "cells": [
+    {
+      "id": "R.archive.hist262",
+      "family": "R",
+      "condition": "archive",
+      "arm": "hist262",
+      "label_ko": "262,144세션의 H·1회·4회 및 PHT·ABC 분해",
+      "status": "archived_replay",
+      "factors": {},
+      "reference": null
+    },
+    {
+      "id": "R.archive.plant131",
+      "family": "R",
+      "condition": "archive",
+      "arm": "plant131",
+      "label_ko": "131,072세션과 네 응답식",
+      "status": "archived_replay",
+      "factors": {},
+      "reference": null
+    },
+    {
+      "id": "R.archive.factual363",
+      "family": "R",
+      "condition": "archive",
+      "arm": "factual363",
+      "label_ko": "363개 지시 변경에서 10개 예측기",
+      "status": "archived_replay",
+      "factors": {},
+      "reference": null
+    },
+    {
+      "id": "R.archive.probe",
+      "family": "R",
+      "condition": "archive",
+      "arm": "probe",
+      "label_ko": "232개 수식 확인과 잡음 사례",
+      "status": "archived_replay",
+      "factors": {},
+      "reference": null
+    },
+    {
+      "id": "R.archive.query",
+      "family": "R",
+      "condition": "archive",
+      "arm": "query",
+      "label_ko": "두 차량의 고정 조회·적응 조회",
+      "status": "archived_replay",
+      "factors": {},
+      "reference": null
+    },
+    {
+      "id": "R.archive.tariff",
+      "family": "R",
+      "condition": "archive",
+      "arm": "tariff",
+      "label_ko": "기존 4시간 v2·6시간 요금과 비용 보정 혼합",
+      "status": "archived_replay",
+      "factors": {},
+      "reference": null
+    },
+    {
+      "id": "K.ACNcase.RR",
+      "family": "K",
+      "condition": "ACNcase",
+      "arm": "RR",
+      "label_ko": "RR",
+      "status": "planned",
+      "factors": {
+        "reference_type": "upstream implementation or analytic solution"
+      },
+      "reference": null
+    },
+    {
+      "id": "K.ACNcase.EDF",
+      "family": "K",
+      "condition": "ACNcase",
+      "arm": "EDF",
+      "label_ko": "EDF",
+      "status": "planned",
+      "factors": {
+        "reference_type": "upstream implementation or analytic solution"
+      },
+      "reference": null
+    },
+    {
+      "id": "K.ACNcase.LLF",
+      "family": "K",
+      "condition": "ACNcase",
+      "arm": "LLF",
+      "label_ko": "LLF",
+      "status": "planned",
+      "factors": {
+        "reference_type": "upstream implementation or analytic solution"
+      },
+      "reference": null
+    },
+    {
+      "id": "K.ACNcase.ASAQC",
+      "family": "K",
+      "condition": "ACNcase",
+      "arm": "ASAQC",
+      "label_ko": "ASA-QC",
+      "status": "planned",
+      "factors": {
+        "reference_type": "upstream implementation or analytic solution"
+      },
+      "reference": null
+    },
+    {
+      "id": "K.ACNcase.ASAPM",
+      "family": "K",
+      "condition": "ACNcase",
+      "arm": "ASAPM",
+      "label_ko": "ASA-PM",
+      "status": "planned",
+      "factors": {
+        "reference_type": "upstream implementation or analytic solution"
+      },
+      "reference": null
+    },
+    {
+      "id": "K.scalar.sLLFnative",
+      "family": "K",
+      "condition": "scalar",
+      "arm": "sLLFnative",
+      "label_ko": "원형 sLLF",
+      "status": "planned",
+      "factors": {
+        "reference_type": "upstream implementation or analytic solution"
+      },
+      "reference": null
+    },
+    {
+      "id": "K.scalar.sLLFgrid",
+      "family": "K",
+      "condition": "scalar",
+      "arm": "sLLFgrid",
+      "label_ko": "공통 제약 변형의 단일 제약 퇴화 사례",
+      "status": "planned",
+      "factors": {
+        "reference_type": "upstream implementation or analytic solution"
+      },
+      "reference": null
+    },
+    {
+      "id": "K.publicGym.sustainMPC",
+      "family": "K",
+      "condition": "publicGym",
+      "arm": "sustainMPC",
+      "label_ko": "SustainGym 원형 MPC",
+      "status": "planned",
+      "factors": {
+        "reference_type": "upstream implementation or analytic solution"
+      },
+      "reference": null
+    },
+    {
+      "id": "K.publicGym.gymOffline",
+      "family": "K",
+      "condition": "publicGym",
+      "arm": "gymOffline",
+      "label_ko": "SustainGym 원형 OfflineOptimal",
+      "status": "planned",
+      "factors": {
+        "reference_type": "upstream implementation or analytic solution"
+      },
+      "reference": null
+    },
+    {
+      "id": "F.futureWeeks.persist",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "persist",
+      "label_ko": "직전 전류 유지",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.futureWeeks.physical",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "physical",
+      "label_ko": "상승·하강별 보정 물리식",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": null
+    },
+    {
+      "id": "F.futureWeeks.arx",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "arx",
+      "label_ko": "규제 선형 ARX·지연 모형",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.futureWeeks.tree",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "tree",
+      "label_ko": "동일 이력을 펼친 부스팅",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.futureWeeks.treeRes",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "treeRes",
+      "label_ko": "물리식 잔차 부스팅",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.futureWeeks.mlp",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "mlp",
+      "label_ko": "두 이력 MLP",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.futureWeeks.mlpRes",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "mlpRes",
+      "label_ko": "물리식 잔차 MLP",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.futureWeeks.lstmWall",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "lstmWall",
+      "label_ko": "실제 시간축 LSTM",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.futureWeeks.lstmDual",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "lstmDual",
+      "label_ko": "두 시간축 LSTM",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.futureWeeks.lstmDualRes",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "lstmDualRes",
+      "label_ko": "두 시간축·직접 잔차 LSTM",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.futureWeeks.lstmDualABC",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "lstmDualABC",
+      "label_ko": "두 시간축·방향별 잔차 LSTM",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.futureWeeks.lstmWallTwice",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "lstmWallTwice",
+      "label_ko": "같은 크기로 실제 시간축을 두 번 읽는 LSTM",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.futureWeeks.lstmShuffled",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "lstmShuffled",
+      "label_ko": "두 번째 시간축의 과거 행 정렬만 섞은 LSTM",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.futureWeeks.tcn",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "tcn",
+      "label_ko": "인과 TCN",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.futureWeeks.tcnMonotone",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "tcnMonotone",
+      "label_ko": "상승·하강 누적응답 제약 TCN",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.futureWeeks.censored",
+      "family": "F",
+      "condition": "futureWeeks",
+      "arm": "censored",
+      "label_ko": "지시 상한의 검열을 반영한 통계 상태 필터",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.futureWeeks.physical"
+    },
+    {
+      "id": "F.unseenSite.persist",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "persist",
+      "label_ko": "직전 전류 유지",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "F.unseenSite.physical",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "physical",
+      "label_ko": "상승·하강별 보정 물리식",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": null
+    },
+    {
+      "id": "F.unseenSite.arx",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "arx",
+      "label_ko": "규제 선형 ARX·지연 모형",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "F.unseenSite.tree",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "tree",
+      "label_ko": "동일 이력을 펼친 부스팅",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "F.unseenSite.treeRes",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "treeRes",
+      "label_ko": "물리식 잔차 부스팅",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "F.unseenSite.mlp",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "mlp",
+      "label_ko": "두 이력 MLP",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "F.unseenSite.mlpRes",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "mlpRes",
+      "label_ko": "물리식 잔차 MLP",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "F.unseenSite.lstmWall",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "lstmWall",
+      "label_ko": "실제 시간축 LSTM",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "F.unseenSite.lstmDual",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "lstmDual",
+      "label_ko": "두 시간축 LSTM",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "F.unseenSite.lstmDualRes",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "lstmDualRes",
+      "label_ko": "두 시간축·직접 잔차 LSTM",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "F.unseenSite.lstmDualABC",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "lstmDualABC",
+      "label_ko": "두 시간축·방향별 잔차 LSTM",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "F.unseenSite.lstmWallTwice",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "lstmWallTwice",
+      "label_ko": "같은 크기로 실제 시간축을 두 번 읽는 LSTM",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "F.unseenSite.lstmShuffled",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "lstmShuffled",
+      "label_ko": "두 번째 시간축의 과거 행 정렬만 섞은 LSTM",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "F.unseenSite.tcn",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "tcn",
+      "label_ko": "인과 TCN",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "F.unseenSite.tcnMonotone",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "tcnMonotone",
+      "label_ko": "상승·하강 누적응답 제약 TCN",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "F.unseenSite.censored",
+      "family": "F",
+      "condition": "unseenSite",
+      "arm": "censored",
+      "label_ko": "지시 상한의 검열을 반영한 통계 상태 필터",
+      "status": "conditional_data",
+      "factors": {
+        "uses_future_current": false
+      },
+      "reference": "F.unseenSite.physical"
+    },
+    {
+      "id": "B.normal.H0735",
+      "family": "B",
+      "condition": "normal",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {},
+      "reference": null
+    },
+    {
+      "id": "B.normal.select38",
+      "family": "B",
+      "condition": "normal",
+      "arm": "select38",
+      "label_ko": "사례별 38개 보정 행동 선택기",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.mix50",
+      "family": "B",
+      "condition": "normal",
+      "arm": "mix50",
+      "label_ko": "조회 효율형과 차량 보호형 50대50, 국소 재배분 전",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.frozen1",
+      "family": "B",
+      "condition": "normal",
+      "arm": "frozen1",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 1회",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.frozen4",
+      "family": "B",
+      "condition": "normal",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.old4h",
+      "family": "B",
+      "condition": "normal",
+      "arm": "old4h",
+      "label_ko": "내부 4시간 v2",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.neutral6h",
+      "family": "B",
+      "condition": "normal",
+      "arm": "neutral6h",
+      "label_ko": "내부 중립 6시간 v2",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.tariff6h",
+      "family": "B",
+      "condition": "normal",
+      "arm": "tariff6h",
+      "label_ko": "내부 6시간 요금 정책",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.costmix",
+      "family": "B",
+      "condition": "normal",
+      "arm": "costmix",
+      "label_ko": "기존 비용 보정 3정책 혼합",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.uniformJoint",
+      "family": "B",
+      "condition": "normal",
+      "arm": "uniformJoint",
+      "label_ko": "균등 배정 공동 보정",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.sameInfoJoint",
+      "family": "B",
+      "condition": "normal",
+      "arm": "sameInfoJoint",
+      "label_ko": "같은 정보 예산의 공동 보정",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.RR",
+      "family": "B",
+      "condition": "normal",
+      "arm": "RR",
+      "label_ko": "공개 순환 배정",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.EDF",
+      "family": "B",
+      "condition": "normal",
+      "arm": "EDF",
+      "label_ko": "공개 출차 기한 우선",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.LLF",
+      "family": "B",
+      "condition": "normal",
+      "arm": "LLF",
+      "label_ko": "공개 여유시간 최소 우선",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.sLLFgrid",
+      "family": "B",
+      "condition": "normal",
+      "arm": "sLLFgrid",
+      "label_ko": "sLLF 선호 전류에 공통 설비 제약을 적용",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.ASAQC",
+      "family": "B",
+      "condition": "normal",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.ASAPM",
+      "family": "B",
+      "condition": "normal",
+      "arm": "ASAPM",
+      "label_ko": "공개 ASA-PM 원 목적과 재계획",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.sustainMPC",
+      "family": "B",
+      "condition": "normal",
+      "arm": "sustainMPC",
+      "label_ko": "SustainGym 온라인 MPC의 공통 환경 이식",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.P0M",
+      "family": "B",
+      "condition": "normal",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "predictor": "P0",
+        "controller": "M",
+        "queries_per_8_cases": 4,
+        "archive_selector": "frozen-history",
+        "decision_interval_minutes": 5,
+        "horizon_hours": 6
+      },
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.P1M",
+      "family": "B",
+      "condition": "normal",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "predictor": "P1",
+        "controller": "M",
+        "queries_per_8_cases": 4,
+        "archive_selector": "frozen-history",
+        "decision_interval_minutes": 5,
+        "horizon_hours": 6
+      },
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.P0T",
+      "family": "B",
+      "condition": "normal",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "predictor": "P0",
+        "controller": "T",
+        "queries_per_8_cases": 4,
+        "archive_selector": "frozen-history",
+        "decision_interval_minutes": 5,
+        "horizon_hours": 6
+      },
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.P1T",
+      "family": "B",
+      "condition": "normal",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "predictor": "P1",
+        "controller": "T",
+        "queries_per_8_cases": 4,
+        "archive_selector": "frozen-history",
+        "decision_interval_minutes": 5,
+        "horizon_hours": 6
+      },
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.normal.FULL",
+      "family": "B",
+      "condition": "normal",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.normal.H0735"
+    },
+    {
+      "id": "B.stress.H0735",
+      "family": "B",
+      "condition": "stress",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {},
+      "reference": null
+    },
+    {
+      "id": "B.stress.select38",
+      "family": "B",
+      "condition": "stress",
+      "arm": "select38",
+      "label_ko": "사례별 38개 보정 행동 선택기",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.mix50",
+      "family": "B",
+      "condition": "stress",
+      "arm": "mix50",
+      "label_ko": "조회 효율형과 차량 보호형 50대50, 국소 재배분 전",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.frozen1",
+      "family": "B",
+      "condition": "stress",
+      "arm": "frozen1",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 1회",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.frozen4",
+      "family": "B",
+      "condition": "stress",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.old4h",
+      "family": "B",
+      "condition": "stress",
+      "arm": "old4h",
+      "label_ko": "내부 4시간 v2",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.neutral6h",
+      "family": "B",
+      "condition": "stress",
+      "arm": "neutral6h",
+      "label_ko": "내부 중립 6시간 v2",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.tariff6h",
+      "family": "B",
+      "condition": "stress",
+      "arm": "tariff6h",
+      "label_ko": "내부 6시간 요금 정책",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.costmix",
+      "family": "B",
+      "condition": "stress",
+      "arm": "costmix",
+      "label_ko": "기존 비용 보정 3정책 혼합",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.uniformJoint",
+      "family": "B",
+      "condition": "stress",
+      "arm": "uniformJoint",
+      "label_ko": "균등 배정 공동 보정",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.sameInfoJoint",
+      "family": "B",
+      "condition": "stress",
+      "arm": "sameInfoJoint",
+      "label_ko": "같은 정보 예산의 공동 보정",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.RR",
+      "family": "B",
+      "condition": "stress",
+      "arm": "RR",
+      "label_ko": "공개 순환 배정",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.EDF",
+      "family": "B",
+      "condition": "stress",
+      "arm": "EDF",
+      "label_ko": "공개 출차 기한 우선",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.LLF",
+      "family": "B",
+      "condition": "stress",
+      "arm": "LLF",
+      "label_ko": "공개 여유시간 최소 우선",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.sLLFgrid",
+      "family": "B",
+      "condition": "stress",
+      "arm": "sLLFgrid",
+      "label_ko": "sLLF 선호 전류에 공통 설비 제약을 적용",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.ASAQC",
+      "family": "B",
+      "condition": "stress",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.ASAPM",
+      "family": "B",
+      "condition": "stress",
+      "arm": "ASAPM",
+      "label_ko": "공개 ASA-PM 원 목적과 재계획",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.sustainMPC",
+      "family": "B",
+      "condition": "stress",
+      "arm": "sustainMPC",
+      "label_ko": "SustainGym 온라인 MPC의 공통 환경 이식",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.P0M",
+      "family": "B",
+      "condition": "stress",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "predictor": "P0",
+        "controller": "M",
+        "queries_per_8_cases": 4,
+        "archive_selector": "frozen-history",
+        "decision_interval_minutes": 5,
+        "horizon_hours": 6
+      },
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.P1M",
+      "family": "B",
+      "condition": "stress",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "predictor": "P1",
+        "controller": "M",
+        "queries_per_8_cases": 4,
+        "archive_selector": "frozen-history",
+        "decision_interval_minutes": 5,
+        "horizon_hours": 6
+      },
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.P0T",
+      "family": "B",
+      "condition": "stress",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "predictor": "P0",
+        "controller": "T",
+        "queries_per_8_cases": 4,
+        "archive_selector": "frozen-history",
+        "decision_interval_minutes": 5,
+        "horizon_hours": 6
+      },
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.P1T",
+      "family": "B",
+      "condition": "stress",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "predictor": "P1",
+        "controller": "T",
+        "queries_per_8_cases": 4,
+        "archive_selector": "frozen-history",
+        "decision_interval_minutes": 5,
+        "horizon_hours": 6
+      },
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "B.stress.FULL",
+      "family": "B",
+      "condition": "stress",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {},
+      "reference": "B.stress.H0735"
+    },
+    {
+      "id": "A.normal.wall_direct_1",
+      "family": "A",
+      "condition": "normal",
+      "arm": "wall_direct_1",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "wall",
+        "scorer": "direct",
+        "max_local_opportunities": 1
+      },
+      "reference": null
+    },
+    {
+      "id": "A.normal.wall_direct_4",
+      "family": "A",
+      "condition": "normal",
+      "arm": "wall_direct_4",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "wall",
+        "scorer": "direct",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.normal.wall_direct_1"
+    },
+    {
+      "id": "A.normal.wall_pairedABC_1",
+      "family": "A",
+      "condition": "normal",
+      "arm": "wall_pairedABC_1",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "wall",
+        "scorer": "pairedABC",
+        "max_local_opportunities": 1
+      },
+      "reference": "A.normal.wall_direct_1"
+    },
+    {
+      "id": "A.normal.wall_pairedABC_4",
+      "family": "A",
+      "condition": "normal",
+      "arm": "wall_pairedABC_4",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "wall",
+        "scorer": "pairedABC",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.normal.wall_direct_1"
+    },
+    {
+      "id": "A.normal.pht_direct_1",
+      "family": "A",
+      "condition": "normal",
+      "arm": "pht_direct_1",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "scorer": "direct",
+        "max_local_opportunities": 1
+      },
+      "reference": "A.normal.wall_direct_1"
+    },
+    {
+      "id": "A.normal.pht_direct_4",
+      "family": "A",
+      "condition": "normal",
+      "arm": "pht_direct_4",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "scorer": "direct",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.normal.wall_direct_1"
+    },
+    {
+      "id": "A.normal.pht_pairedABC_1",
+      "family": "A",
+      "condition": "normal",
+      "arm": "pht_pairedABC_1",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "scorer": "pairedABC",
+        "max_local_opportunities": 1
+      },
+      "reference": "A.normal.wall_direct_1"
+    },
+    {
+      "id": "A.normal.pht_pairedABC_4",
+      "family": "A",
+      "condition": "normal",
+      "arm": "pht_pairedABC_4",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "scorer": "pairedABC",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.normal.wall_direct_1"
+    },
+    {
+      "id": "A.normal.none",
+      "family": "A",
+      "condition": "normal",
+      "arm": "none",
+      "label_ko": "공통 계획 유지, 재배분 0회",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "max_local_opportunities": 0
+      },
+      "reference": "A.normal.pht_pairedABC_4"
+    },
+    {
+      "id": "A.normal.directRate",
+      "family": "A",
+      "condition": "normal",
+      "arm": "directRate",
+      "label_ko": "개입률을 맞춘 직접 순이득",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.normal.pht_pairedABC_4"
+    },
+    {
+      "id": "A.normal.directHarm",
+      "family": "A",
+      "condition": "normal",
+      "arm": "directHarm",
+      "label_ko": "피해율을 맞춘 직접 순이득",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.normal.pht_pairedABC_4"
+    },
+    {
+      "id": "A.normal.benefitOnly",
+      "family": "A",
+      "condition": "normal",
+      "arm": "benefitOnly",
+      "label_ko": "수혜량만 예측",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.normal.pht_pairedABC_4"
+    },
+    {
+      "id": "A.normal.independentWorld",
+      "family": "A",
+      "condition": "normal",
+      "arm": "independentWorld",
+      "label_ko": "차량 수혜·피해를 독립 미래에서 결합",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.normal.pht_pairedABC_4"
+    },
+    {
+      "id": "A.normal.pairedPenalty",
+      "family": "A",
+      "condition": "normal",
+      "arm": "pairedPenalty",
+      "label_ko": "공통 미래의 수혜·피해 및 추가 피해 벌점",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.normal.pht_pairedABC_4"
+    },
+    {
+      "id": "A.normal.scalarFiniteDiff",
+      "family": "A",
+      "condition": "normal",
+      "arm": "scalarFiniteDiff",
+      "label_ko": "단일 위험함수의 유한차분으로 방향 점수 계산",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.normal.pht_pairedABC_4"
+    },
+    {
+      "id": "A.stress.wall_direct_1",
+      "family": "A",
+      "condition": "stress",
+      "arm": "wall_direct_1",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "wall",
+        "scorer": "direct",
+        "max_local_opportunities": 1
+      },
+      "reference": null
+    },
+    {
+      "id": "A.stress.wall_direct_4",
+      "family": "A",
+      "condition": "stress",
+      "arm": "wall_direct_4",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "wall",
+        "scorer": "direct",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.stress.wall_direct_1"
+    },
+    {
+      "id": "A.stress.wall_pairedABC_1",
+      "family": "A",
+      "condition": "stress",
+      "arm": "wall_pairedABC_1",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "wall",
+        "scorer": "pairedABC",
+        "max_local_opportunities": 1
+      },
+      "reference": "A.stress.wall_direct_1"
+    },
+    {
+      "id": "A.stress.wall_pairedABC_4",
+      "family": "A",
+      "condition": "stress",
+      "arm": "wall_pairedABC_4",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "wall",
+        "scorer": "pairedABC",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.stress.wall_direct_1"
+    },
+    {
+      "id": "A.stress.pht_direct_1",
+      "family": "A",
+      "condition": "stress",
+      "arm": "pht_direct_1",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "scorer": "direct",
+        "max_local_opportunities": 1
+      },
+      "reference": "A.stress.wall_direct_1"
+    },
+    {
+      "id": "A.stress.pht_direct_4",
+      "family": "A",
+      "condition": "stress",
+      "arm": "pht_direct_4",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "scorer": "direct",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.stress.wall_direct_1"
+    },
+    {
+      "id": "A.stress.pht_pairedABC_1",
+      "family": "A",
+      "condition": "stress",
+      "arm": "pht_pairedABC_1",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "scorer": "pairedABC",
+        "max_local_opportunities": 1
+      },
+      "reference": "A.stress.wall_direct_1"
+    },
+    {
+      "id": "A.stress.pht_pairedABC_4",
+      "family": "A",
+      "condition": "stress",
+      "arm": "pht_pairedABC_4",
+      "label_ko": "이력·점수·기회 교차",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "scorer": "pairedABC",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.stress.wall_direct_1"
+    },
+    {
+      "id": "A.stress.none",
+      "family": "A",
+      "condition": "stress",
+      "arm": "none",
+      "label_ko": "공통 계획 유지, 재배분 0회",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "max_local_opportunities": 0
+      },
+      "reference": "A.stress.pht_pairedABC_4"
+    },
+    {
+      "id": "A.stress.directRate",
+      "family": "A",
+      "condition": "stress",
+      "arm": "directRate",
+      "label_ko": "개입률을 맞춘 직접 순이득",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.stress.pht_pairedABC_4"
+    },
+    {
+      "id": "A.stress.directHarm",
+      "family": "A",
+      "condition": "stress",
+      "arm": "directHarm",
+      "label_ko": "피해율을 맞춘 직접 순이득",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.stress.pht_pairedABC_4"
+    },
+    {
+      "id": "A.stress.benefitOnly",
+      "family": "A",
+      "condition": "stress",
+      "arm": "benefitOnly",
+      "label_ko": "수혜량만 예측",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.stress.pht_pairedABC_4"
+    },
+    {
+      "id": "A.stress.independentWorld",
+      "family": "A",
+      "condition": "stress",
+      "arm": "independentWorld",
+      "label_ko": "차량 수혜·피해를 독립 미래에서 결합",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.stress.pht_pairedABC_4"
+    },
+    {
+      "id": "A.stress.pairedPenalty",
+      "family": "A",
+      "condition": "stress",
+      "arm": "pairedPenalty",
+      "label_ko": "공통 미래의 수혜·피해 및 추가 피해 벌점",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.stress.pht_pairedABC_4"
+    },
+    {
+      "id": "A.stress.scalarFiniteDiff",
+      "family": "A",
+      "condition": "stress",
+      "arm": "scalarFiniteDiff",
+      "label_ko": "단일 위험함수의 유한차분으로 방향 점수 계산",
+      "status": "planned",
+      "factors": {
+        "history": "pht",
+        "max_local_opportunities": 4
+      },
+      "reference": "A.stress.pht_pairedABC_4"
+    },
+    {
+      "id": "E.simCensored.quantile",
+      "family": "E",
+      "condition": "simCensored",
+      "arm": "quantile",
+      "label_ko": "직접 분위수",
+      "status": "planned",
+      "factors": {
+        "nominal_coverage": 0.9
+      },
+      "reference": null
+    },
+    {
+      "id": "E.simCensored.censored",
+      "family": "E",
+      "condition": "simCensored",
+      "arm": "censored",
+      "label_ko": "검열 상태 필터",
+      "status": "planned",
+      "factors": {
+        "nominal_coverage": 0.9
+      },
+      "reference": "E.simCensored.quantile"
+    },
+    {
+      "id": "E.simCensored.residual",
+      "family": "E",
+      "condition": "simCensored",
+      "arm": "residual",
+      "label_ko": "물리식 위 직접 잔차",
+      "status": "planned",
+      "factors": {
+        "nominal_coverage": 0.9
+      },
+      "reference": "E.simCensored.quantile"
+    },
+    {
+      "id": "E.simCensored.inflate",
+      "family": "E",
+      "condition": "simCensored",
+      "arm": "inflate",
+      "label_ko": "구간 확장 단독",
+      "status": "planned",
+      "factors": {
+        "nominal_coverage": 0.9
+      },
+      "reference": "E.simCensored.quantile"
+    },
+    {
+      "id": "E.simCensored.inflateCorrect",
+      "family": "E",
+      "condition": "simCensored",
+      "arm": "inflateCorrect",
+      "label_ko": "확장 후 상하 방향 보정",
+      "status": "planned",
+      "factors": {
+        "nominal_coverage": 0.9
+      },
+      "reference": "E.simCensored.quantile"
+    },
+    {
+      "id": "E.fieldObserved.quantile",
+      "family": "E",
+      "condition": "fieldObserved",
+      "arm": "quantile",
+      "label_ko": "직접 분위수",
+      "status": "conditional_data",
+      "factors": {
+        "nominal_coverage": 0.9
+      },
+      "reference": null
+    },
+    {
+      "id": "E.fieldObserved.censored",
+      "family": "E",
+      "condition": "fieldObserved",
+      "arm": "censored",
+      "label_ko": "검열 상태 필터",
+      "status": "conditional_data",
+      "factors": {
+        "nominal_coverage": 0.9
+      },
+      "reference": "E.fieldObserved.quantile"
+    },
+    {
+      "id": "E.fieldObserved.residual",
+      "family": "E",
+      "condition": "fieldObserved",
+      "arm": "residual",
+      "label_ko": "물리식 위 직접 잔차",
+      "status": "conditional_data",
+      "factors": {
+        "nominal_coverage": 0.9
+      },
+      "reference": "E.fieldObserved.quantile"
+    },
+    {
+      "id": "E.fieldObserved.inflate",
+      "family": "E",
+      "condition": "fieldObserved",
+      "arm": "inflate",
+      "label_ko": "구간 확장 단독",
+      "status": "conditional_data",
+      "factors": {
+        "nominal_coverage": 0.9
+      },
+      "reference": "E.fieldObserved.quantile"
+    },
+    {
+      "id": "E.fieldObserved.inflateCorrect",
+      "family": "E",
+      "condition": "fieldObserved",
+      "arm": "inflateCorrect",
+      "label_ko": "확장 후 상하 방향 보정",
+      "status": "conditional_data",
+      "factors": {
+        "nominal_coverage": 0.9
+      },
+      "reference": "E.fieldObserved.quantile"
+    },
+    {
+      "id": "G.normal.set",
+      "family": "G",
+      "condition": "normal",
+      "arm": "set",
+      "label_ko": "LSTM·순서 불변 합산",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": null
+    },
+    {
+      "id": "G.normal.graph",
+      "family": "G",
+      "condition": "normal",
+      "arm": "graph",
+      "label_ko": "실제 차량·위상·급전선 그래프",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.normal.set"
+    },
+    {
+      "id": "G.normal.shuffle",
+      "family": "G",
+      "condition": "normal",
+      "arm": "shuffle",
+      "label_ko": "차수 보존 위상 간선 셔플",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.normal.set"
+    },
+    {
+      "id": "G.normal.noPhase",
+      "family": "G",
+      "condition": "normal",
+      "arm": "noPhase",
+      "label_ko": "위상 노드 제거",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.normal.set"
+    },
+    {
+      "id": "G.normal.noFeeder",
+      "family": "G",
+      "condition": "normal",
+      "arm": "noFeeder",
+      "label_ko": "급전선 노드 제거",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.normal.set"
+    },
+    {
+      "id": "G.normal.tcnSet",
+      "family": "G",
+      "condition": "normal",
+      "arm": "tcnSet",
+      "label_ko": "TCN·집합 합산",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.normal.set"
+    },
+    {
+      "id": "G.normal.finiteDiff",
+      "family": "G",
+      "condition": "normal",
+      "arm": "finiteDiff",
+      "label_ko": "단일 복원 손실 유한차분",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.normal.set"
+    },
+    {
+      "id": "G.normal.statExact",
+      "family": "G",
+      "condition": "normal",
+      "arm": "statExact",
+      "label_ko": "검열 통계 필터·정확 공동 복원",
+      "status": "planned",
+      "factors": {
+        "exact_scope": "same finite local menu and scenarios"
+      },
+      "reference": "G.normal.set"
+    },
+    {
+      "id": "G.normal.lstmExact",
+      "family": "G",
+      "condition": "normal",
+      "arm": "lstmExact",
+      "label_ko": "PHT-LSTM·정확 공동 복원",
+      "status": "planned",
+      "factors": {
+        "exact_scope": "same finite local menu and scenarios"
+      },
+      "reference": "G.normal.set"
+    },
+    {
+      "id": "G.normal.resetDebt",
+      "family": "G",
+      "condition": "normal",
+      "arm": "resetDebt",
+      "label_ko": "매 슬롯 이연 장부 초기화",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.normal.set"
+    },
+    {
+      "id": "G.normal.independentRepair",
+      "family": "G",
+      "condition": "normal",
+      "arm": "independentRepair",
+      "label_ko": "차량별 독립 복원",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.normal.set"
+    },
+    {
+      "id": "G.phaseBottleneck.set",
+      "family": "G",
+      "condition": "phaseBottleneck",
+      "arm": "set",
+      "label_ko": "LSTM·순서 불변 합산",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": null
+    },
+    {
+      "id": "G.phaseBottleneck.graph",
+      "family": "G",
+      "condition": "phaseBottleneck",
+      "arm": "graph",
+      "label_ko": "실제 차량·위상·급전선 그래프",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.phaseBottleneck.set"
+    },
+    {
+      "id": "G.phaseBottleneck.shuffle",
+      "family": "G",
+      "condition": "phaseBottleneck",
+      "arm": "shuffle",
+      "label_ko": "차수 보존 위상 간선 셔플",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.phaseBottleneck.set"
+    },
+    {
+      "id": "G.phaseBottleneck.noPhase",
+      "family": "G",
+      "condition": "phaseBottleneck",
+      "arm": "noPhase",
+      "label_ko": "위상 노드 제거",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.phaseBottleneck.set"
+    },
+    {
+      "id": "G.phaseBottleneck.noFeeder",
+      "family": "G",
+      "condition": "phaseBottleneck",
+      "arm": "noFeeder",
+      "label_ko": "급전선 노드 제거",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.phaseBottleneck.set"
+    },
+    {
+      "id": "G.phaseBottleneck.tcnSet",
+      "family": "G",
+      "condition": "phaseBottleneck",
+      "arm": "tcnSet",
+      "label_ko": "TCN·집합 합산",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.phaseBottleneck.set"
+    },
+    {
+      "id": "G.phaseBottleneck.finiteDiff",
+      "family": "G",
+      "condition": "phaseBottleneck",
+      "arm": "finiteDiff",
+      "label_ko": "단일 복원 손실 유한차분",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.phaseBottleneck.set"
+    },
+    {
+      "id": "G.phaseBottleneck.statExact",
+      "family": "G",
+      "condition": "phaseBottleneck",
+      "arm": "statExact",
+      "label_ko": "검열 통계 필터·정확 공동 복원",
+      "status": "planned",
+      "factors": {
+        "exact_scope": "same finite local menu and scenarios"
+      },
+      "reference": "G.phaseBottleneck.set"
+    },
+    {
+      "id": "G.phaseBottleneck.lstmExact",
+      "family": "G",
+      "condition": "phaseBottleneck",
+      "arm": "lstmExact",
+      "label_ko": "PHT-LSTM·정확 공동 복원",
+      "status": "planned",
+      "factors": {
+        "exact_scope": "same finite local menu and scenarios"
+      },
+      "reference": "G.phaseBottleneck.set"
+    },
+    {
+      "id": "G.phaseBottleneck.resetDebt",
+      "family": "G",
+      "condition": "phaseBottleneck",
+      "arm": "resetDebt",
+      "label_ko": "매 슬롯 이연 장부 초기화",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.phaseBottleneck.set"
+    },
+    {
+      "id": "G.phaseBottleneck.independentRepair",
+      "family": "G",
+      "condition": "phaseBottleneck",
+      "arm": "independentRepair",
+      "label_ko": "차량별 독립 복원",
+      "status": "planned",
+      "factors": {
+        "exact_scope": null
+      },
+      "reference": "G.phaseBottleneck.set"
+    },
+    {
+      "id": "P.hard.total_long",
+      "family": "P",
+      "condition": "hard",
+      "arm": "total_long",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "total",
+        "sequence": "long",
+        "records_per_case": 4
+      },
+      "reference": "P.hard.total_repeat"
+    },
+    {
+      "id": "P.hard.total_repeat",
+      "family": "P",
+      "condition": "hard",
+      "arm": "total_repeat",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "total",
+        "sequence": "repeat",
+        "records_per_case": 4
+      },
+      "reference": null
+    },
+    {
+      "id": "P.hard.total_adjacent",
+      "family": "P",
+      "condition": "hard",
+      "arm": "total_adjacent",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "total",
+        "sequence": "adjacent",
+        "records_per_case": 4
+      },
+      "reference": "P.hard.total_repeat"
+    },
+    {
+      "id": "P.hard.wave_long",
+      "family": "P",
+      "condition": "hard",
+      "arm": "wave_long",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "wave",
+        "sequence": "long",
+        "records_per_case": 4
+      },
+      "reference": "P.hard.wave_repeat"
+    },
+    {
+      "id": "P.hard.wave_repeat",
+      "family": "P",
+      "condition": "hard",
+      "arm": "wave_repeat",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "wave",
+        "sequence": "repeat",
+        "records_per_case": 4
+      },
+      "reference": null
+    },
+    {
+      "id": "P.hard.wave_adjacent",
+      "family": "P",
+      "condition": "hard",
+      "arm": "wave_adjacent",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "wave",
+        "sequence": "adjacent",
+        "records_per_case": 4
+      },
+      "reference": "P.hard.wave_repeat"
+    },
+    {
+      "id": "P.smooth.total_long",
+      "family": "P",
+      "condition": "smooth",
+      "arm": "total_long",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "total",
+        "sequence": "long",
+        "records_per_case": 4
+      },
+      "reference": "P.smooth.total_repeat"
+    },
+    {
+      "id": "P.smooth.total_repeat",
+      "family": "P",
+      "condition": "smooth",
+      "arm": "total_repeat",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "total",
+        "sequence": "repeat",
+        "records_per_case": 4
+      },
+      "reference": null
+    },
+    {
+      "id": "P.smooth.total_adjacent",
+      "family": "P",
+      "condition": "smooth",
+      "arm": "total_adjacent",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "total",
+        "sequence": "adjacent",
+        "records_per_case": 4
+      },
+      "reference": "P.smooth.total_repeat"
+    },
+    {
+      "id": "P.smooth.wave_long",
+      "family": "P",
+      "condition": "smooth",
+      "arm": "wave_long",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "wave",
+        "sequence": "long",
+        "records_per_case": 4
+      },
+      "reference": "P.smooth.wave_repeat"
+    },
+    {
+      "id": "P.smooth.wave_repeat",
+      "family": "P",
+      "condition": "smooth",
+      "arm": "wave_repeat",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "wave",
+        "sequence": "repeat",
+        "records_per_case": 4
+      },
+      "reference": null
+    },
+    {
+      "id": "P.smooth.wave_adjacent",
+      "family": "P",
+      "condition": "smooth",
+      "arm": "wave_adjacent",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "wave",
+        "sequence": "adjacent",
+        "records_per_case": 4
+      },
+      "reference": "P.smooth.wave_repeat"
+    },
+    {
+      "id": "P.carryover.total_long",
+      "family": "P",
+      "condition": "carryover",
+      "arm": "total_long",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "total",
+        "sequence": "long",
+        "records_per_case": 4
+      },
+      "reference": "P.carryover.total_repeat"
+    },
+    {
+      "id": "P.carryover.total_repeat",
+      "family": "P",
+      "condition": "carryover",
+      "arm": "total_repeat",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "total",
+        "sequence": "repeat",
+        "records_per_case": 4
+      },
+      "reference": null
+    },
+    {
+      "id": "P.carryover.total_adjacent",
+      "family": "P",
+      "condition": "carryover",
+      "arm": "total_adjacent",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "total",
+        "sequence": "adjacent",
+        "records_per_case": 4
+      },
+      "reference": "P.carryover.total_repeat"
+    },
+    {
+      "id": "P.carryover.wave_long",
+      "family": "P",
+      "condition": "carryover",
+      "arm": "wave_long",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "wave",
+        "sequence": "long",
+        "records_per_case": 4
+      },
+      "reference": "P.carryover.wave_repeat"
+    },
+    {
+      "id": "P.carryover.wave_repeat",
+      "family": "P",
+      "condition": "carryover",
+      "arm": "wave_repeat",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "wave",
+        "sequence": "repeat",
+        "records_per_case": 4
+      },
+      "reference": null
+    },
+    {
+      "id": "P.carryover.wave_adjacent",
+      "family": "P",
+      "condition": "carryover",
+      "arm": "wave_adjacent",
+      "label_ko": "같은 지시량의 펄스 설계",
+      "status": "planned",
+      "factors": {
+        "observation": "wave",
+        "sequence": "adjacent",
+        "records_per_case": 4
+      },
+      "reference": "P.carryover.wave_repeat"
+    },
+    {
+      "id": "V.hard.none",
+      "family": "V",
+      "condition": "hard",
+      "arm": "none",
+      "label_ko": "무조회",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 0
+      },
+      "reference": "V.hard.fixedType"
+    },
+    {
+      "id": "V.hard.random",
+      "family": "V",
+      "condition": "hard",
+      "arm": "random",
+      "label_ko": "차량과 기록 무작위",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.hard.fixedType"
+    },
+    {
+      "id": "V.hard.entropy",
+      "family": "V",
+      "condition": "hard",
+      "arm": "entropy",
+      "label_ko": "상태 엔트로피 감소 최대화",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.hard.fixedType"
+    },
+    {
+      "id": "V.hard.fixedType",
+      "family": "V",
+      "condition": "hard",
+      "arm": "fixedType",
+      "label_ko": "개발에서 정한 기록 종류·차량 적응 선택",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": null
+    },
+    {
+      "id": "V.hard.fixedVehicle",
+      "family": "V",
+      "condition": "hard",
+      "arm": "fixedVehicle",
+      "label_ko": "차량 무작위 고정·기록 종류 적응 선택",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.hard.fixedType"
+    },
+    {
+      "id": "V.hard.joint",
+      "family": "V",
+      "condition": "hard",
+      "arm": "joint",
+      "label_ko": "차량과 기록 종류의 공동 결정 가치",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.hard.fixedType"
+    },
+    {
+      "id": "V.hard.noContrast",
+      "family": "V",
+      "condition": "hard",
+      "arm": "noContrast",
+      "label_ko": "공동 선택에서 차분 쌍 펄스 제거",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.hard.fixedType"
+    },
+    {
+      "id": "V.smooth.none",
+      "family": "V",
+      "condition": "smooth",
+      "arm": "none",
+      "label_ko": "무조회",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 0
+      },
+      "reference": "V.smooth.fixedType"
+    },
+    {
+      "id": "V.smooth.random",
+      "family": "V",
+      "condition": "smooth",
+      "arm": "random",
+      "label_ko": "차량과 기록 무작위",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.smooth.fixedType"
+    },
+    {
+      "id": "V.smooth.entropy",
+      "family": "V",
+      "condition": "smooth",
+      "arm": "entropy",
+      "label_ko": "상태 엔트로피 감소 최대화",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.smooth.fixedType"
+    },
+    {
+      "id": "V.smooth.fixedType",
+      "family": "V",
+      "condition": "smooth",
+      "arm": "fixedType",
+      "label_ko": "개발에서 정한 기록 종류·차량 적응 선택",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": null
+    },
+    {
+      "id": "V.smooth.fixedVehicle",
+      "family": "V",
+      "condition": "smooth",
+      "arm": "fixedVehicle",
+      "label_ko": "차량 무작위 고정·기록 종류 적응 선택",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.smooth.fixedType"
+    },
+    {
+      "id": "V.smooth.joint",
+      "family": "V",
+      "condition": "smooth",
+      "arm": "joint",
+      "label_ko": "차량과 기록 종류의 공동 결정 가치",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.smooth.fixedType"
+    },
+    {
+      "id": "V.smooth.noContrast",
+      "family": "V",
+      "condition": "smooth",
+      "arm": "noContrast",
+      "label_ko": "공동 선택에서 차분 쌍 펄스 제거",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.smooth.fixedType"
+    },
+    {
+      "id": "V.lateMissing.none",
+      "family": "V",
+      "condition": "lateMissing",
+      "arm": "none",
+      "label_ko": "무조회",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 0
+      },
+      "reference": "V.lateMissing.fixedType"
+    },
+    {
+      "id": "V.lateMissing.random",
+      "family": "V",
+      "condition": "lateMissing",
+      "arm": "random",
+      "label_ko": "차량과 기록 무작위",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.lateMissing.fixedType"
+    },
+    {
+      "id": "V.lateMissing.entropy",
+      "family": "V",
+      "condition": "lateMissing",
+      "arm": "entropy",
+      "label_ko": "상태 엔트로피 감소 최대화",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.lateMissing.fixedType"
+    },
+    {
+      "id": "V.lateMissing.fixedType",
+      "family": "V",
+      "condition": "lateMissing",
+      "arm": "fixedType",
+      "label_ko": "개발에서 정한 기록 종류·차량 적응 선택",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": null
+    },
+    {
+      "id": "V.lateMissing.fixedVehicle",
+      "family": "V",
+      "condition": "lateMissing",
+      "arm": "fixedVehicle",
+      "label_ko": "차량 무작위 고정·기록 종류 적응 선택",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.lateMissing.fixedType"
+    },
+    {
+      "id": "V.lateMissing.joint",
+      "family": "V",
+      "condition": "lateMissing",
+      "arm": "joint",
+      "label_ko": "차량과 기록 종류의 공동 결정 가치",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.lateMissing.fixedType"
+    },
+    {
+      "id": "V.lateMissing.noContrast",
+      "family": "V",
+      "condition": "lateMissing",
+      "arm": "noContrast",
+      "label_ko": "공동 선택에서 차분 쌍 펄스 제거",
+      "status": "planned",
+      "factors": {
+        "lookup_budget": 1
+      },
+      "reference": "V.lateMissing.fixedType"
+    },
+    {
+      "id": "Q.normal.none",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "none",
+      "label_ko": "조회 0건",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 0
+      },
+      "reference": null
+    },
+    {
+      "id": "Q.normal.random_2",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "random_2",
+      "label_ko": "차량과 기록 무작위",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 2
+      },
+      "reference": "Q.normal.fixedType_2"
+    },
+    {
+      "id": "Q.normal.stayRequest_2",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "stayRequest_2",
+      "label_ko": "체류·요청 자료로 종류 고정",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 2
+      },
+      "reference": "Q.normal.fixedType_2"
+    },
+    {
+      "id": "Q.normal.forcedCurrent_2",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "forcedCurrent_2",
+      "label_ko": "가능한 기록 중 전류 기록을 우선",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 2
+      },
+      "reference": "Q.normal.fixedType_2"
+    },
+    {
+      "id": "Q.normal.entropy_2",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "entropy_2",
+      "label_ko": "상태 엔트로피 감소 최대화",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 2
+      },
+      "reference": "Q.normal.fixedType_2"
+    },
+    {
+      "id": "Q.normal.fixedType_2",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "fixedType_2",
+      "label_ko": "개발에서 정한 기록 종류·차량 적응 선택",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 2
+      },
+      "reference": "Q.normal.none"
+    },
+    {
+      "id": "Q.normal.joint_2",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "joint_2",
+      "label_ko": "차량과 기록 종류의 공동 결정 가치",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 2
+      },
+      "reference": "Q.normal.fixedType_2"
+    },
+    {
+      "id": "Q.normal.noContrast_2",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "noContrast_2",
+      "label_ko": "공동 선택에서 차분 쌍 펄스 제거",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 2
+      },
+      "reference": "Q.normal.fixedType_2"
+    },
+    {
+      "id": "Q.normal.random_4",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "random_4",
+      "label_ko": "차량과 기록 무작위",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 4
+      },
+      "reference": "Q.normal.fixedType_4"
+    },
+    {
+      "id": "Q.normal.stayRequest_4",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "stayRequest_4",
+      "label_ko": "체류·요청 자료로 종류 고정",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 4
+      },
+      "reference": "Q.normal.fixedType_4"
+    },
+    {
+      "id": "Q.normal.forcedCurrent_4",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "forcedCurrent_4",
+      "label_ko": "가능한 기록 중 전류 기록을 우선",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 4
+      },
+      "reference": "Q.normal.fixedType_4"
+    },
+    {
+      "id": "Q.normal.entropy_4",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "entropy_4",
+      "label_ko": "상태 엔트로피 감소 최대화",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 4
+      },
+      "reference": "Q.normal.fixedType_4"
+    },
+    {
+      "id": "Q.normal.fixedType_4",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "fixedType_4",
+      "label_ko": "개발에서 정한 기록 종류·차량 적응 선택",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 4
+      },
+      "reference": "Q.normal.none"
+    },
+    {
+      "id": "Q.normal.joint_4",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "joint_4",
+      "label_ko": "차량과 기록 종류의 공동 결정 가치",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 4
+      },
+      "reference": "Q.normal.fixedType_4"
+    },
+    {
+      "id": "Q.normal.noContrast_4",
+      "family": "Q",
+      "condition": "normal",
+      "arm": "noContrast_4",
+      "label_ko": "공동 선택에서 차분 쌍 펄스 제거",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 4
+      },
+      "reference": "Q.normal.fixedType_4"
+    },
+    {
+      "id": "Q.stress.none",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "none",
+      "label_ko": "조회 0건",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 0
+      },
+      "reference": null
+    },
+    {
+      "id": "Q.stress.random_2",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "random_2",
+      "label_ko": "차량과 기록 무작위",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 2
+      },
+      "reference": "Q.stress.fixedType_2"
+    },
+    {
+      "id": "Q.stress.stayRequest_2",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "stayRequest_2",
+      "label_ko": "체류·요청 자료로 종류 고정",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 2
+      },
+      "reference": "Q.stress.fixedType_2"
+    },
+    {
+      "id": "Q.stress.forcedCurrent_2",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "forcedCurrent_2",
+      "label_ko": "가능한 기록 중 전류 기록을 우선",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 2
+      },
+      "reference": "Q.stress.fixedType_2"
+    },
+    {
+      "id": "Q.stress.entropy_2",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "entropy_2",
+      "label_ko": "상태 엔트로피 감소 최대화",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 2
+      },
+      "reference": "Q.stress.fixedType_2"
+    },
+    {
+      "id": "Q.stress.fixedType_2",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "fixedType_2",
+      "label_ko": "개발에서 정한 기록 종류·차량 적응 선택",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 2
+      },
+      "reference": "Q.stress.none"
+    },
+    {
+      "id": "Q.stress.joint_2",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "joint_2",
+      "label_ko": "차량과 기록 종류의 공동 결정 가치",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 2
+      },
+      "reference": "Q.stress.fixedType_2"
+    },
+    {
+      "id": "Q.stress.noContrast_2",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "noContrast_2",
+      "label_ko": "공동 선택에서 차분 쌍 펄스 제거",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 2
+      },
+      "reference": "Q.stress.fixedType_2"
+    },
+    {
+      "id": "Q.stress.random_4",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "random_4",
+      "label_ko": "차량과 기록 무작위",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 4
+      },
+      "reference": "Q.stress.fixedType_4"
+    },
+    {
+      "id": "Q.stress.stayRequest_4",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "stayRequest_4",
+      "label_ko": "체류·요청 자료로 종류 고정",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 4
+      },
+      "reference": "Q.stress.fixedType_4"
+    },
+    {
+      "id": "Q.stress.forcedCurrent_4",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "forcedCurrent_4",
+      "label_ko": "가능한 기록 중 전류 기록을 우선",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 4
+      },
+      "reference": "Q.stress.fixedType_4"
+    },
+    {
+      "id": "Q.stress.entropy_4",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "entropy_4",
+      "label_ko": "상태 엔트로피 감소 최대화",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 4
+      },
+      "reference": "Q.stress.fixedType_4"
+    },
+    {
+      "id": "Q.stress.fixedType_4",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "fixedType_4",
+      "label_ko": "개발에서 정한 기록 종류·차량 적응 선택",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 4
+      },
+      "reference": "Q.stress.none"
+    },
+    {
+      "id": "Q.stress.joint_4",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "joint_4",
+      "label_ko": "차량과 기록 종류의 공동 결정 가치",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 4
+      },
+      "reference": "Q.stress.fixedType_4"
+    },
+    {
+      "id": "Q.stress.noContrast_4",
+      "family": "Q",
+      "condition": "stress",
+      "arm": "noContrast_4",
+      "label_ko": "공동 선택에서 차분 쌍 펄스 제거",
+      "status": "planned",
+      "factors": {
+        "budget_per_8_cases": 4
+      },
+      "reference": "Q.stress.fixedType_4"
+    },
+    {
+      "id": "S.live4N.H0735",
+      "family": "S",
+      "condition": "live4N",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.live4N.frozen4",
+      "family": "S",
+      "condition": "live4N",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": "S.live4N.H0735"
+    },
+    {
+      "id": "S.live4N.P0M",
+      "family": "S",
+      "condition": "live4N",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": "S.live4N.H0735"
+    },
+    {
+      "id": "S.live4N.P1M",
+      "family": "S",
+      "condition": "live4N",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": "S.live4N.H0735"
+    },
+    {
+      "id": "S.live4N.P0T",
+      "family": "S",
+      "condition": "live4N",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": "S.live4N.H0735"
+    },
+    {
+      "id": "S.live4N.P1T",
+      "family": "S",
+      "condition": "live4N",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": "S.live4N.H0735"
+    },
+    {
+      "id": "S.live4N.ASAQC",
+      "family": "S",
+      "condition": "live4N",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": "S.live4N.H0735"
+    },
+    {
+      "id": "S.live4N.FULL",
+      "family": "S",
+      "condition": "live4N",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": "S.live4N.H0735"
+    },
+    {
+      "id": "S.live4S.H0735",
+      "family": "S",
+      "condition": "live4S",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.live4S.frozen4",
+      "family": "S",
+      "condition": "live4S",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": "S.live4S.H0735"
+    },
+    {
+      "id": "S.live4S.P0M",
+      "family": "S",
+      "condition": "live4S",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": "S.live4S.H0735"
+    },
+    {
+      "id": "S.live4S.P1M",
+      "family": "S",
+      "condition": "live4S",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": "S.live4S.H0735"
+    },
+    {
+      "id": "S.live4S.P0T",
+      "family": "S",
+      "condition": "live4S",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": "S.live4S.H0735"
+    },
+    {
+      "id": "S.live4S.P1T",
+      "family": "S",
+      "condition": "live4S",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": "S.live4S.H0735"
+    },
+    {
+      "id": "S.live4S.ASAQC",
+      "family": "S",
+      "condition": "live4S",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": "S.live4S.H0735"
+    },
+    {
+      "id": "S.live4S.FULL",
+      "family": "S",
+      "condition": "live4S",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 유지·충전 중 상승 4초"
+      },
+      "reference": "S.live4S.H0735"
+    },
+    {
+      "id": "S.live14N.H0735",
+      "family": "S",
+      "condition": "live14N",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 14초"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.live14N.frozen4",
+      "family": "S",
+      "condition": "live14N",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 14초"
+      },
+      "reference": "S.live14N.H0735"
+    },
+    {
+      "id": "S.live14N.P0M",
+      "family": "S",
+      "condition": "live14N",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 14초"
+      },
+      "reference": "S.live14N.H0735"
+    },
+    {
+      "id": "S.live14N.P1M",
+      "family": "S",
+      "condition": "live14N",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 14초"
+      },
+      "reference": "S.live14N.H0735"
+    },
+    {
+      "id": "S.live14N.P0T",
+      "family": "S",
+      "condition": "live14N",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 14초"
+      },
+      "reference": "S.live14N.H0735"
+    },
+    {
+      "id": "S.live14N.P1T",
+      "family": "S",
+      "condition": "live14N",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 14초"
+      },
+      "reference": "S.live14N.H0735"
+    },
+    {
+      "id": "S.live14N.ASAQC",
+      "family": "S",
+      "condition": "live14N",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 14초"
+      },
+      "reference": "S.live14N.H0735"
+    },
+    {
+      "id": "S.live14N.FULL",
+      "family": "S",
+      "condition": "live14N",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 유지·충전 중 상승 14초"
+      },
+      "reference": "S.live14N.H0735"
+    },
+    {
+      "id": "S.live14S.H0735",
+      "family": "S",
+      "condition": "live14S",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 같은 14초"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.live14S.frozen4",
+      "family": "S",
+      "condition": "live14S",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 같은 14초"
+      },
+      "reference": "S.live14S.H0735"
+    },
+    {
+      "id": "S.live14S.P0M",
+      "family": "S",
+      "condition": "live14S",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 같은 14초"
+      },
+      "reference": "S.live14S.H0735"
+    },
+    {
+      "id": "S.live14S.P1M",
+      "family": "S",
+      "condition": "live14S",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 같은 14초"
+      },
+      "reference": "S.live14S.H0735"
+    },
+    {
+      "id": "S.live14S.P0T",
+      "family": "S",
+      "condition": "live14S",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 같은 14초"
+      },
+      "reference": "S.live14S.H0735"
+    },
+    {
+      "id": "S.live14S.P1T",
+      "family": "S",
+      "condition": "live14S",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 같은 14초"
+      },
+      "reference": "S.live14S.H0735"
+    },
+    {
+      "id": "S.live14S.ASAQC",
+      "family": "S",
+      "condition": "live14S",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 같은 14초"
+      },
+      "reference": "S.live14S.H0735"
+    },
+    {
+      "id": "S.live14S.FULL",
+      "family": "S",
+      "condition": "live14S",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 같은 14초"
+      },
+      "reference": "S.live14S.H0735"
+    },
+    {
+      "id": "S.wake4N.H0735",
+      "family": "S",
+      "condition": "wake4N",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 포함 상승 4초"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.wake4N.frozen4",
+      "family": "S",
+      "condition": "wake4N",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 포함 상승 4초"
+      },
+      "reference": "S.wake4N.H0735"
+    },
+    {
+      "id": "S.wake4N.P0M",
+      "family": "S",
+      "condition": "wake4N",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 포함 상승 4초"
+      },
+      "reference": "S.wake4N.H0735"
+    },
+    {
+      "id": "S.wake4N.P1M",
+      "family": "S",
+      "condition": "wake4N",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 포함 상승 4초"
+      },
+      "reference": "S.wake4N.H0735"
+    },
+    {
+      "id": "S.wake4N.P0T",
+      "family": "S",
+      "condition": "wake4N",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 포함 상승 4초"
+      },
+      "reference": "S.wake4N.H0735"
+    },
+    {
+      "id": "S.wake4N.P1T",
+      "family": "S",
+      "condition": "wake4N",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 포함 상승 4초"
+      },
+      "reference": "S.wake4N.H0735"
+    },
+    {
+      "id": "S.wake4N.ASAQC",
+      "family": "S",
+      "condition": "wake4N",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 포함 상승 4초"
+      },
+      "reference": "S.wake4N.H0735"
+    },
+    {
+      "id": "S.wake4N.FULL",
+      "family": "S",
+      "condition": "wake4N",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 기동 포함 상승 4초"
+      },
+      "reference": "S.wake4N.H0735"
+    },
+    {
+      "id": "S.wake4S.H0735",
+      "family": "S",
+      "condition": "wake4S",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 포함 상승 4초"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.wake4S.frozen4",
+      "family": "S",
+      "condition": "wake4S",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 포함 상승 4초"
+      },
+      "reference": "S.wake4S.H0735"
+    },
+    {
+      "id": "S.wake4S.P0M",
+      "family": "S",
+      "condition": "wake4S",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 포함 상승 4초"
+      },
+      "reference": "S.wake4S.H0735"
+    },
+    {
+      "id": "S.wake4S.P1M",
+      "family": "S",
+      "condition": "wake4S",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 포함 상승 4초"
+      },
+      "reference": "S.wake4S.H0735"
+    },
+    {
+      "id": "S.wake4S.P0T",
+      "family": "S",
+      "condition": "wake4S",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 포함 상승 4초"
+      },
+      "reference": "S.wake4S.H0735"
+    },
+    {
+      "id": "S.wake4S.P1T",
+      "family": "S",
+      "condition": "wake4S",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 포함 상승 4초"
+      },
+      "reference": "S.wake4S.H0735"
+    },
+    {
+      "id": "S.wake4S.ASAQC",
+      "family": "S",
+      "condition": "wake4S",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 포함 상승 4초"
+      },
+      "reference": "S.wake4S.H0735"
+    },
+    {
+      "id": "S.wake4S.FULL",
+      "family": "S",
+      "condition": "wake4S",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "스트레스, 기동 포함 상승 4초"
+      },
+      "reference": "S.wake4S.H0735"
+    },
+    {
+      "id": "S.smooth.H0735",
+      "family": "S",
+      "condition": "smooth",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상에 연속 1차 응답, 상승 시정수 14초·하강 4초"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.smooth.frozen4",
+      "family": "S",
+      "condition": "smooth",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상에 연속 1차 응답, 상승 시정수 14초·하강 4초"
+      },
+      "reference": "S.smooth.H0735"
+    },
+    {
+      "id": "S.smooth.P0M",
+      "family": "S",
+      "condition": "smooth",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상에 연속 1차 응답, 상승 시정수 14초·하강 4초"
+      },
+      "reference": "S.smooth.H0735"
+    },
+    {
+      "id": "S.smooth.P1M",
+      "family": "S",
+      "condition": "smooth",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상에 연속 1차 응답, 상승 시정수 14초·하강 4초"
+      },
+      "reference": "S.smooth.H0735"
+    },
+    {
+      "id": "S.smooth.P0T",
+      "family": "S",
+      "condition": "smooth",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상에 연속 1차 응답, 상승 시정수 14초·하강 4초"
+      },
+      "reference": "S.smooth.H0735"
+    },
+    {
+      "id": "S.smooth.P1T",
+      "family": "S",
+      "condition": "smooth",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상에 연속 1차 응답, 상승 시정수 14초·하강 4초"
+      },
+      "reference": "S.smooth.H0735"
+    },
+    {
+      "id": "S.smooth.ASAQC",
+      "family": "S",
+      "condition": "smooth",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상에 연속 1차 응답, 상승 시정수 14초·하강 4초"
+      },
+      "reference": "S.smooth.H0735"
+    },
+    {
+      "id": "S.smooth.FULL",
+      "family": "S",
+      "condition": "smooth",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상에 연속 1차 응답, 상승 시정수 14초·하강 4초"
+      },
+      "reference": "S.smooth.H0735"
+    },
+    {
+      "id": "S.price.H0735",
+      "family": "S",
+      "condition": "price",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 고가 시간 요금만 2배"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.price.frozen4",
+      "family": "S",
+      "condition": "price",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 고가 시간 요금만 2배"
+      },
+      "reference": "S.price.H0735"
+    },
+    {
+      "id": "S.price.P0M",
+      "family": "S",
+      "condition": "price",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 고가 시간 요금만 2배"
+      },
+      "reference": "S.price.H0735"
+    },
+    {
+      "id": "S.price.P1M",
+      "family": "S",
+      "condition": "price",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 고가 시간 요금만 2배"
+      },
+      "reference": "S.price.H0735"
+    },
+    {
+      "id": "S.price.P0T",
+      "family": "S",
+      "condition": "price",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 고가 시간 요금만 2배"
+      },
+      "reference": "S.price.H0735"
+    },
+    {
+      "id": "S.price.P1T",
+      "family": "S",
+      "condition": "price",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 고가 시간 요금만 2배"
+      },
+      "reference": "S.price.H0735"
+    },
+    {
+      "id": "S.price.ASAQC",
+      "family": "S",
+      "condition": "price",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 고가 시간 요금만 2배"
+      },
+      "reference": "S.price.H0735"
+    },
+    {
+      "id": "S.price.FULL",
+      "family": "S",
+      "condition": "price",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 고가 시간 요금만 2배"
+      },
+      "reference": "S.price.H0735"
+    },
+    {
+      "id": "S.capacity.H0735",
+      "family": "S",
+      "condition": "capacity",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 상위 급전선 용량 80%"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.capacity.frozen4",
+      "family": "S",
+      "condition": "capacity",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 상위 급전선 용량 80%"
+      },
+      "reference": "S.capacity.H0735"
+    },
+    {
+      "id": "S.capacity.P0M",
+      "family": "S",
+      "condition": "capacity",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 상위 급전선 용량 80%"
+      },
+      "reference": "S.capacity.H0735"
+    },
+    {
+      "id": "S.capacity.P1M",
+      "family": "S",
+      "condition": "capacity",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 상위 급전선 용량 80%"
+      },
+      "reference": "S.capacity.H0735"
+    },
+    {
+      "id": "S.capacity.P0T",
+      "family": "S",
+      "condition": "capacity",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 상위 급전선 용량 80%"
+      },
+      "reference": "S.capacity.H0735"
+    },
+    {
+      "id": "S.capacity.P1T",
+      "family": "S",
+      "condition": "capacity",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 상위 급전선 용량 80%"
+      },
+      "reference": "S.capacity.H0735"
+    },
+    {
+      "id": "S.capacity.ASAQC",
+      "family": "S",
+      "condition": "capacity",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 상위 급전선 용량 80%"
+      },
+      "reference": "S.capacity.H0735"
+    },
+    {
+      "id": "S.capacity.FULL",
+      "family": "S",
+      "condition": "capacity",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 상위 급전선 용량 80%"
+      },
+      "reference": "S.capacity.H0735"
+    },
+    {
+      "id": "S.phase.H0735",
+      "family": "S",
+      "condition": "phase",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 연결 차량의 25%를 가장 혼잡한 한 위상으로 바꿈"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.phase.frozen4",
+      "family": "S",
+      "condition": "phase",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 연결 차량의 25%를 가장 혼잡한 한 위상으로 바꿈"
+      },
+      "reference": "S.phase.H0735"
+    },
+    {
+      "id": "S.phase.P0M",
+      "family": "S",
+      "condition": "phase",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 연결 차량의 25%를 가장 혼잡한 한 위상으로 바꿈"
+      },
+      "reference": "S.phase.H0735"
+    },
+    {
+      "id": "S.phase.P1M",
+      "family": "S",
+      "condition": "phase",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 연결 차량의 25%를 가장 혼잡한 한 위상으로 바꿈"
+      },
+      "reference": "S.phase.H0735"
+    },
+    {
+      "id": "S.phase.P0T",
+      "family": "S",
+      "condition": "phase",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 연결 차량의 25%를 가장 혼잡한 한 위상으로 바꿈"
+      },
+      "reference": "S.phase.H0735"
+    },
+    {
+      "id": "S.phase.P1T",
+      "family": "S",
+      "condition": "phase",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 연결 차량의 25%를 가장 혼잡한 한 위상으로 바꿈"
+      },
+      "reference": "S.phase.H0735"
+    },
+    {
+      "id": "S.phase.ASAQC",
+      "family": "S",
+      "condition": "phase",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 연결 차량의 25%를 가장 혼잡한 한 위상으로 바꿈"
+      },
+      "reference": "S.phase.H0735"
+    },
+    {
+      "id": "S.phase.FULL",
+      "family": "S",
+      "condition": "phase",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 연결 차량의 25%를 가장 혼잡한 한 위상으로 바꿈"
+      },
+      "reference": "S.phase.H0735"
+    },
+    {
+      "id": "S.missing.H0735",
+      "family": "S",
+      "condition": "missing",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 전류 측정 25% 누락과 기록당 한 번 60초 연속 누락"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.missing.frozen4",
+      "family": "S",
+      "condition": "missing",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 전류 측정 25% 누락과 기록당 한 번 60초 연속 누락"
+      },
+      "reference": "S.missing.H0735"
+    },
+    {
+      "id": "S.missing.P0M",
+      "family": "S",
+      "condition": "missing",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 전류 측정 25% 누락과 기록당 한 번 60초 연속 누락"
+      },
+      "reference": "S.missing.H0735"
+    },
+    {
+      "id": "S.missing.P1M",
+      "family": "S",
+      "condition": "missing",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 전류 측정 25% 누락과 기록당 한 번 60초 연속 누락"
+      },
+      "reference": "S.missing.H0735"
+    },
+    {
+      "id": "S.missing.P0T",
+      "family": "S",
+      "condition": "missing",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 전류 측정 25% 누락과 기록당 한 번 60초 연속 누락"
+      },
+      "reference": "S.missing.H0735"
+    },
+    {
+      "id": "S.missing.P1T",
+      "family": "S",
+      "condition": "missing",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 전류 측정 25% 누락과 기록당 한 번 60초 연속 누락"
+      },
+      "reference": "S.missing.H0735"
+    },
+    {
+      "id": "S.missing.ASAQC",
+      "family": "S",
+      "condition": "missing",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 전류 측정 25% 누락과 기록당 한 번 60초 연속 누락"
+      },
+      "reference": "S.missing.H0735"
+    },
+    {
+      "id": "S.missing.FULL",
+      "family": "S",
+      "condition": "missing",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 전류 측정 25% 누락과 기록당 한 번 60초 연속 누락"
+      },
+      "reference": "S.missing.H0735"
+    },
+    {
+      "id": "S.noise.H0735",
+      "family": "S",
+      "condition": "noise",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 계량 전류에 평균 0·표준편차 1A의 독립 정규 잡음"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.noise.frozen4",
+      "family": "S",
+      "condition": "noise",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 계량 전류에 평균 0·표준편차 1A의 독립 정규 잡음"
+      },
+      "reference": "S.noise.H0735"
+    },
+    {
+      "id": "S.noise.P0M",
+      "family": "S",
+      "condition": "noise",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 계량 전류에 평균 0·표준편차 1A의 독립 정규 잡음"
+      },
+      "reference": "S.noise.H0735"
+    },
+    {
+      "id": "S.noise.P1M",
+      "family": "S",
+      "condition": "noise",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 계량 전류에 평균 0·표준편차 1A의 독립 정규 잡음"
+      },
+      "reference": "S.noise.H0735"
+    },
+    {
+      "id": "S.noise.P0T",
+      "family": "S",
+      "condition": "noise",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 계량 전류에 평균 0·표준편차 1A의 독립 정규 잡음"
+      },
+      "reference": "S.noise.H0735"
+    },
+    {
+      "id": "S.noise.P1T",
+      "family": "S",
+      "condition": "noise",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 계량 전류에 평균 0·표준편차 1A의 독립 정규 잡음"
+      },
+      "reference": "S.noise.H0735"
+    },
+    {
+      "id": "S.noise.ASAQC",
+      "family": "S",
+      "condition": "noise",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 계량 전류에 평균 0·표준편차 1A의 독립 정규 잡음"
+      },
+      "reference": "S.noise.H0735"
+    },
+    {
+      "id": "S.noise.FULL",
+      "family": "S",
+      "condition": "noise",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 계량 전류에 평균 0·표준편차 1A의 독립 정규 잡음"
+      },
+      "reference": "S.noise.H0735"
+    },
+    {
+      "id": "S.earlyDemand.H0735",
+      "family": "S",
+      "condition": "earlyDemand",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 지정한 25% 차량의 출차 30분 조기 및 요청량 20% 증가"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.earlyDemand.frozen4",
+      "family": "S",
+      "condition": "earlyDemand",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 지정한 25% 차량의 출차 30분 조기 및 요청량 20% 증가"
+      },
+      "reference": "S.earlyDemand.H0735"
+    },
+    {
+      "id": "S.earlyDemand.P0M",
+      "family": "S",
+      "condition": "earlyDemand",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 지정한 25% 차량의 출차 30분 조기 및 요청량 20% 증가"
+      },
+      "reference": "S.earlyDemand.H0735"
+    },
+    {
+      "id": "S.earlyDemand.P1M",
+      "family": "S",
+      "condition": "earlyDemand",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 지정한 25% 차량의 출차 30분 조기 및 요청량 20% 증가"
+      },
+      "reference": "S.earlyDemand.H0735"
+    },
+    {
+      "id": "S.earlyDemand.P0T",
+      "family": "S",
+      "condition": "earlyDemand",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 지정한 25% 차량의 출차 30분 조기 및 요청량 20% 증가"
+      },
+      "reference": "S.earlyDemand.H0735"
+    },
+    {
+      "id": "S.earlyDemand.P1T",
+      "family": "S",
+      "condition": "earlyDemand",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 지정한 25% 차량의 출차 30분 조기 및 요청량 20% 증가"
+      },
+      "reference": "S.earlyDemand.H0735"
+    },
+    {
+      "id": "S.earlyDemand.ASAQC",
+      "family": "S",
+      "condition": "earlyDemand",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 지정한 25% 차량의 출차 30분 조기 및 요청량 20% 증가"
+      },
+      "reference": "S.earlyDemand.H0735"
+    },
+    {
+      "id": "S.earlyDemand.FULL",
+      "family": "S",
+      "condition": "earlyDemand",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 지정한 25% 차량의 출차 30분 조기 및 요청량 20% 증가"
+      },
+      "reference": "S.earlyDemand.H0735"
+    },
+    {
+      "id": "S.lateQuery.H0735",
+      "family": "S",
+      "condition": "lateQuery",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 조회 응답 50%가 다음 재배분 기회 뒤 도착"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.lateQuery.frozen4",
+      "family": "S",
+      "condition": "lateQuery",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 조회 응답 50%가 다음 재배분 기회 뒤 도착"
+      },
+      "reference": "S.lateQuery.H0735"
+    },
+    {
+      "id": "S.lateQuery.P0M",
+      "family": "S",
+      "condition": "lateQuery",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 조회 응답 50%가 다음 재배분 기회 뒤 도착"
+      },
+      "reference": "S.lateQuery.H0735"
+    },
+    {
+      "id": "S.lateQuery.P1M",
+      "family": "S",
+      "condition": "lateQuery",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 조회 응답 50%가 다음 재배분 기회 뒤 도착"
+      },
+      "reference": "S.lateQuery.H0735"
+    },
+    {
+      "id": "S.lateQuery.P0T",
+      "family": "S",
+      "condition": "lateQuery",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 조회 응답 50%가 다음 재배분 기회 뒤 도착"
+      },
+      "reference": "S.lateQuery.H0735"
+    },
+    {
+      "id": "S.lateQuery.P1T",
+      "family": "S",
+      "condition": "lateQuery",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 조회 응답 50%가 다음 재배분 기회 뒤 도착"
+      },
+      "reference": "S.lateQuery.H0735"
+    },
+    {
+      "id": "S.lateQuery.ASAQC",
+      "family": "S",
+      "condition": "lateQuery",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 조회 응답 50%가 다음 재배분 기회 뒤 도착"
+      },
+      "reference": "S.lateQuery.H0735"
+    },
+    {
+      "id": "S.lateQuery.FULL",
+      "family": "S",
+      "condition": "lateQuery",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "정상, 조회 응답 50%가 다음 재배분 기회 뒤 도착"
+      },
+      "reference": "S.lateQuery.H0735"
+    },
+    {
+      "id": "S.priceCapacity.H0735",
+      "family": "S",
+      "condition": "priceCapacity",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "고가 요금 2배·급전선 용량 80% 결합"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.priceCapacity.frozen4",
+      "family": "S",
+      "condition": "priceCapacity",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "고가 요금 2배·급전선 용량 80% 결합"
+      },
+      "reference": "S.priceCapacity.H0735"
+    },
+    {
+      "id": "S.priceCapacity.P0M",
+      "family": "S",
+      "condition": "priceCapacity",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "고가 요금 2배·급전선 용량 80% 결합"
+      },
+      "reference": "S.priceCapacity.H0735"
+    },
+    {
+      "id": "S.priceCapacity.P1M",
+      "family": "S",
+      "condition": "priceCapacity",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "고가 요금 2배·급전선 용량 80% 결합"
+      },
+      "reference": "S.priceCapacity.H0735"
+    },
+    {
+      "id": "S.priceCapacity.P0T",
+      "family": "S",
+      "condition": "priceCapacity",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "고가 요금 2배·급전선 용량 80% 결합"
+      },
+      "reference": "S.priceCapacity.H0735"
+    },
+    {
+      "id": "S.priceCapacity.P1T",
+      "family": "S",
+      "condition": "priceCapacity",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "고가 요금 2배·급전선 용량 80% 결합"
+      },
+      "reference": "S.priceCapacity.H0735"
+    },
+    {
+      "id": "S.priceCapacity.ASAQC",
+      "family": "S",
+      "condition": "priceCapacity",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "고가 요금 2배·급전선 용량 80% 결합"
+      },
+      "reference": "S.priceCapacity.H0735"
+    },
+    {
+      "id": "S.priceCapacity.FULL",
+      "family": "S",
+      "condition": "priceCapacity",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "고가 요금 2배·급전선 용량 80% 결합"
+      },
+      "reference": "S.priceCapacity.H0735"
+    },
+    {
+      "id": "S.phaseMissing.H0735",
+      "family": "S",
+      "condition": "phaseMissing",
+      "arm": "H0735",
+      "label_ko": "체류시간·요청량 고정 보정, 강도 0.735",
+      "status": "planned",
+      "factors": {
+        "scenario": "위상 집중·계량 누락 결합"
+      },
+      "reference": null
+    },
+    {
+      "id": "S.phaseMissing.frozen4",
+      "family": "S",
+      "condition": "phaseMissing",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "planned",
+      "factors": {
+        "scenario": "위상 집중·계량 누락 결합"
+      },
+      "reference": "S.phaseMissing.H0735"
+    },
+    {
+      "id": "S.phaseMissing.P0M",
+      "family": "S",
+      "condition": "phaseMissing",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "위상 집중·계량 누락 결합"
+      },
+      "reference": "S.phaseMissing.H0735"
+    },
+    {
+      "id": "S.phaseMissing.P1M",
+      "family": "S",
+      "condition": "phaseMissing",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "planned",
+      "factors": {
+        "scenario": "위상 집중·계량 누락 결합"
+      },
+      "reference": "S.phaseMissing.H0735"
+    },
+    {
+      "id": "S.phaseMissing.P0T",
+      "family": "S",
+      "condition": "phaseMissing",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "위상 집중·계량 누락 결합"
+      },
+      "reference": "S.phaseMissing.H0735"
+    },
+    {
+      "id": "S.phaseMissing.P1T",
+      "family": "S",
+      "condition": "phaseMissing",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "scenario": "위상 집중·계량 누락 결합"
+      },
+      "reference": "S.phaseMissing.H0735"
+    },
+    {
+      "id": "S.phaseMissing.ASAQC",
+      "family": "S",
+      "condition": "phaseMissing",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "planned",
+      "factors": {
+        "scenario": "위상 집중·계량 누락 결합"
+      },
+      "reference": "S.phaseMissing.H0735"
+    },
+    {
+      "id": "S.phaseMissing.FULL",
+      "family": "S",
+      "condition": "phaseMissing",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "scenario": "위상 집중·계량 누락 결합"
+      },
+      "reference": "S.phaseMissing.H0735"
+    },
+    {
+      "id": "C.normal.P0M_0",
+      "family": "C",
+      "condition": "normal",
+      "arm": "P0M_0",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 0
+      },
+      "reference": "C.normal.P0M_1"
+    },
+    {
+      "id": "C.normal.P0M_half",
+      "family": "C",
+      "condition": "normal",
+      "arm": "P0M_half",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 0.5
+      },
+      "reference": "C.normal.P0M_1"
+    },
+    {
+      "id": "C.normal.P0M_1",
+      "family": "C",
+      "condition": "normal",
+      "arm": "P0M_1",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 1
+      },
+      "reference": null
+    },
+    {
+      "id": "C.normal.P0M_2",
+      "family": "C",
+      "condition": "normal",
+      "arm": "P0M_2",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 2
+      },
+      "reference": "C.normal.P0M_1"
+    },
+    {
+      "id": "C.normal.P1T_0",
+      "family": "C",
+      "condition": "normal",
+      "arm": "P1T_0",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 0
+      },
+      "reference": "C.normal.P1T_1"
+    },
+    {
+      "id": "C.normal.P1T_half",
+      "family": "C",
+      "condition": "normal",
+      "arm": "P1T_half",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 0.5
+      },
+      "reference": "C.normal.P1T_1"
+    },
+    {
+      "id": "C.normal.P1T_1",
+      "family": "C",
+      "condition": "normal",
+      "arm": "P1T_1",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 1
+      },
+      "reference": null
+    },
+    {
+      "id": "C.normal.P1T_2",
+      "family": "C",
+      "condition": "normal",
+      "arm": "P1T_2",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 2
+      },
+      "reference": "C.normal.P1T_1"
+    },
+    {
+      "id": "C.normal.FULL_0",
+      "family": "C",
+      "condition": "normal",
+      "arm": "FULL_0",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 0
+      },
+      "reference": "C.normal.FULL_1"
+    },
+    {
+      "id": "C.normal.FULL_half",
+      "family": "C",
+      "condition": "normal",
+      "arm": "FULL_half",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 0.5
+      },
+      "reference": "C.normal.FULL_1"
+    },
+    {
+      "id": "C.normal.FULL_1",
+      "family": "C",
+      "condition": "normal",
+      "arm": "FULL_1",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 1
+      },
+      "reference": null
+    },
+    {
+      "id": "C.normal.FULL_2",
+      "family": "C",
+      "condition": "normal",
+      "arm": "FULL_2",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 2
+      },
+      "reference": "C.normal.FULL_1"
+    },
+    {
+      "id": "C.stress.P0M_0",
+      "family": "C",
+      "condition": "stress",
+      "arm": "P0M_0",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 0
+      },
+      "reference": "C.stress.P0M_1"
+    },
+    {
+      "id": "C.stress.P0M_half",
+      "family": "C",
+      "condition": "stress",
+      "arm": "P0M_half",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 0.5
+      },
+      "reference": "C.stress.P0M_1"
+    },
+    {
+      "id": "C.stress.P0M_1",
+      "family": "C",
+      "condition": "stress",
+      "arm": "P0M_1",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 1
+      },
+      "reference": null
+    },
+    {
+      "id": "C.stress.P0M_2",
+      "family": "C",
+      "condition": "stress",
+      "arm": "P0M_2",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 2
+      },
+      "reference": "C.stress.P0M_1"
+    },
+    {
+      "id": "C.stress.P1T_0",
+      "family": "C",
+      "condition": "stress",
+      "arm": "P1T_0",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 0
+      },
+      "reference": "C.stress.P1T_1"
+    },
+    {
+      "id": "C.stress.P1T_half",
+      "family": "C",
+      "condition": "stress",
+      "arm": "P1T_half",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 0.5
+      },
+      "reference": "C.stress.P1T_1"
+    },
+    {
+      "id": "C.stress.P1T_1",
+      "family": "C",
+      "condition": "stress",
+      "arm": "P1T_1",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 1
+      },
+      "reference": null
+    },
+    {
+      "id": "C.stress.P1T_2",
+      "family": "C",
+      "condition": "stress",
+      "arm": "P1T_2",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 2
+      },
+      "reference": "C.stress.P1T_1"
+    },
+    {
+      "id": "C.stress.FULL_0",
+      "family": "C",
+      "condition": "stress",
+      "arm": "FULL_0",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 0
+      },
+      "reference": "C.stress.FULL_1"
+    },
+    {
+      "id": "C.stress.FULL_half",
+      "family": "C",
+      "condition": "stress",
+      "arm": "FULL_half",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 0.5
+      },
+      "reference": "C.stress.FULL_1"
+    },
+    {
+      "id": "C.stress.FULL_1",
+      "family": "C",
+      "condition": "stress",
+      "arm": "FULL_1",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 1
+      },
+      "reference": null
+    },
+    {
+      "id": "C.stress.FULL_2",
+      "family": "C",
+      "condition": "stress",
+      "arm": "FULL_2",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "planned",
+      "factors": {
+        "relative_cost_multiplier": 2
+      },
+      "reference": "C.stress.FULL_1"
+    },
+    {
+      "id": "O.singleLimit.onlineExact",
+      "family": "O",
+      "condition": "singleLimit",
+      "arm": "onlineExact",
+      "label_ko": "동일 관측·사전분포·목적의 정확한 유한 시나리오 온라인 최적화",
+      "status": "planned",
+      "factors": {
+        "privileged_future": false
+      },
+      "reference": null
+    },
+    {
+      "id": "O.singleLimit.fullInfo",
+      "family": "O",
+      "condition": "singleLimit",
+      "arm": "fullInfo",
+      "label_ko": "미래를 아는 정수 최적해",
+      "status": "planned",
+      "factors": {
+        "privileged_future": true
+      },
+      "reference": "O.singleLimit.onlineExact"
+    },
+    {
+      "id": "O.singleLimit.relax",
+      "family": "O",
+      "condition": "singleLimit",
+      "arm": "relax",
+      "label_ko": "유효한 볼록/선형 완화 하한",
+      "status": "planned",
+      "factors": {
+        "privileged_future": true
+      },
+      "reference": "O.singleLimit.onlineExact"
+    },
+    {
+      "id": "O.singleLimit.M",
+      "family": "O",
+      "condition": "singleLimit",
+      "arm": "M",
+      "label_ko": "동일 입력의 MPC",
+      "status": "planned",
+      "factors": {
+        "privileged_future": false
+      },
+      "reference": "O.singleLimit.onlineExact"
+    },
+    {
+      "id": "O.singleLimit.T",
+      "family": "O",
+      "condition": "singleLimit",
+      "arm": "T",
+      "label_ko": "동일 입력의 국소 정책",
+      "status": "planned",
+      "factors": {
+        "privileged_future": false
+      },
+      "reference": "O.singleLimit.onlineExact"
+    },
+    {
+      "id": "O.phaseInteger.onlineExact",
+      "family": "O",
+      "condition": "phaseInteger",
+      "arm": "onlineExact",
+      "label_ko": "동일 관측·사전분포·목적의 정확한 유한 시나리오 온라인 최적화",
+      "status": "planned",
+      "factors": {
+        "privileged_future": false
+      },
+      "reference": null
+    },
+    {
+      "id": "O.phaseInteger.fullInfo",
+      "family": "O",
+      "condition": "phaseInteger",
+      "arm": "fullInfo",
+      "label_ko": "미래를 아는 정수 최적해",
+      "status": "planned",
+      "factors": {
+        "privileged_future": true
+      },
+      "reference": "O.phaseInteger.onlineExact"
+    },
+    {
+      "id": "O.phaseInteger.relax",
+      "family": "O",
+      "condition": "phaseInteger",
+      "arm": "relax",
+      "label_ko": "유효한 볼록/선형 완화 하한",
+      "status": "planned",
+      "factors": {
+        "privileged_future": true
+      },
+      "reference": "O.phaseInteger.onlineExact"
+    },
+    {
+      "id": "O.phaseInteger.M",
+      "family": "O",
+      "condition": "phaseInteger",
+      "arm": "M",
+      "label_ko": "동일 입력의 MPC",
+      "status": "planned",
+      "factors": {
+        "privileged_future": false
+      },
+      "reference": "O.phaseInteger.onlineExact"
+    },
+    {
+      "id": "O.phaseInteger.T",
+      "family": "O",
+      "condition": "phaseInteger",
+      "arm": "T",
+      "label_ko": "동일 입력의 국소 정책",
+      "status": "planned",
+      "factors": {
+        "privileged_future": false
+      },
+      "reference": "O.phaseInteger.onlineExact"
+    },
+    {
+      "id": "T.Caltech_legacy.old4h",
+      "family": "T",
+      "condition": "Caltech_legacy",
+      "arm": "old4h",
+      "label_ko": "내부 4시간 v2",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": null
+    },
+    {
+      "id": "T.Caltech_legacy.tariff6h",
+      "family": "T",
+      "condition": "Caltech_legacy",
+      "arm": "tariff6h",
+      "label_ko": "내부 6시간 요금 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_legacy.old4h"
+    },
+    {
+      "id": "T.Caltech_legacy.frozen4",
+      "family": "T",
+      "condition": "Caltech_legacy",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_legacy.old4h"
+    },
+    {
+      "id": "T.Caltech_legacy.sLLFgrid",
+      "family": "T",
+      "condition": "Caltech_legacy",
+      "arm": "sLLFgrid",
+      "label_ko": "sLLF 선호 전류에 공통 설비 제약을 적용",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_legacy.old4h"
+    },
+    {
+      "id": "T.Caltech_legacy.ASAQC",
+      "family": "T",
+      "condition": "Caltech_legacy",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_legacy.old4h"
+    },
+    {
+      "id": "T.Caltech_legacy.P0M",
+      "family": "T",
+      "condition": "Caltech_legacy",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_legacy.old4h"
+    },
+    {
+      "id": "T.Caltech_legacy.P1M",
+      "family": "T",
+      "condition": "Caltech_legacy",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_legacy.old4h"
+    },
+    {
+      "id": "T.Caltech_legacy.P0T",
+      "family": "T",
+      "condition": "Caltech_legacy",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_legacy.old4h"
+    },
+    {
+      "id": "T.Caltech_legacy.P1T",
+      "family": "T",
+      "condition": "Caltech_legacy",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_legacy.old4h"
+    },
+    {
+      "id": "T.Caltech_legacy.FULL",
+      "family": "T",
+      "condition": "Caltech_legacy",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_legacy.old4h"
+    },
+    {
+      "id": "T.Caltech_legacy.FULLsite",
+      "family": "T",
+      "condition": "Caltech_legacy",
+      "arm": "FULLsite",
+      "label_ko": "과거 사이트 자료로만 보정한 전체 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_legacy.old4h"
+    },
+    {
+      "id": "T.Caltech_live4.old4h",
+      "family": "T",
+      "condition": "Caltech_live4",
+      "arm": "old4h",
+      "label_ko": "내부 4시간 v2",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": null
+    },
+    {
+      "id": "T.Caltech_live4.tariff6h",
+      "family": "T",
+      "condition": "Caltech_live4",
+      "arm": "tariff6h",
+      "label_ko": "내부 6시간 요금 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live4.old4h"
+    },
+    {
+      "id": "T.Caltech_live4.frozen4",
+      "family": "T",
+      "condition": "Caltech_live4",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live4.old4h"
+    },
+    {
+      "id": "T.Caltech_live4.sLLFgrid",
+      "family": "T",
+      "condition": "Caltech_live4",
+      "arm": "sLLFgrid",
+      "label_ko": "sLLF 선호 전류에 공통 설비 제약을 적용",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live4.old4h"
+    },
+    {
+      "id": "T.Caltech_live4.ASAQC",
+      "family": "T",
+      "condition": "Caltech_live4",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live4.old4h"
+    },
+    {
+      "id": "T.Caltech_live4.P0M",
+      "family": "T",
+      "condition": "Caltech_live4",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live4.old4h"
+    },
+    {
+      "id": "T.Caltech_live4.P1M",
+      "family": "T",
+      "condition": "Caltech_live4",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live4.old4h"
+    },
+    {
+      "id": "T.Caltech_live4.P0T",
+      "family": "T",
+      "condition": "Caltech_live4",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live4.old4h"
+    },
+    {
+      "id": "T.Caltech_live4.P1T",
+      "family": "T",
+      "condition": "Caltech_live4",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live4.old4h"
+    },
+    {
+      "id": "T.Caltech_live4.FULL",
+      "family": "T",
+      "condition": "Caltech_live4",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live4.old4h"
+    },
+    {
+      "id": "T.Caltech_live4.FULLsite",
+      "family": "T",
+      "condition": "Caltech_live4",
+      "arm": "FULLsite",
+      "label_ko": "과거 사이트 자료로만 보정한 전체 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live4.old4h"
+    },
+    {
+      "id": "T.Caltech_live14.old4h",
+      "family": "T",
+      "condition": "Caltech_live14",
+      "arm": "old4h",
+      "label_ko": "내부 4시간 v2",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": null
+    },
+    {
+      "id": "T.Caltech_live14.tariff6h",
+      "family": "T",
+      "condition": "Caltech_live14",
+      "arm": "tariff6h",
+      "label_ko": "내부 6시간 요금 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live14.old4h"
+    },
+    {
+      "id": "T.Caltech_live14.frozen4",
+      "family": "T",
+      "condition": "Caltech_live14",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live14.old4h"
+    },
+    {
+      "id": "T.Caltech_live14.sLLFgrid",
+      "family": "T",
+      "condition": "Caltech_live14",
+      "arm": "sLLFgrid",
+      "label_ko": "sLLF 선호 전류에 공통 설비 제약을 적용",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live14.old4h"
+    },
+    {
+      "id": "T.Caltech_live14.ASAQC",
+      "family": "T",
+      "condition": "Caltech_live14",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live14.old4h"
+    },
+    {
+      "id": "T.Caltech_live14.P0M",
+      "family": "T",
+      "condition": "Caltech_live14",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live14.old4h"
+    },
+    {
+      "id": "T.Caltech_live14.P1M",
+      "family": "T",
+      "condition": "Caltech_live14",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live14.old4h"
+    },
+    {
+      "id": "T.Caltech_live14.P0T",
+      "family": "T",
+      "condition": "Caltech_live14",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live14.old4h"
+    },
+    {
+      "id": "T.Caltech_live14.P1T",
+      "family": "T",
+      "condition": "Caltech_live14",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live14.old4h"
+    },
+    {
+      "id": "T.Caltech_live14.FULL",
+      "family": "T",
+      "condition": "Caltech_live14",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live14.old4h"
+    },
+    {
+      "id": "T.Caltech_live14.FULLsite",
+      "family": "T",
+      "condition": "Caltech_live14",
+      "arm": "FULLsite",
+      "label_ko": "과거 사이트 자료로만 보정한 전체 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "Caltech",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.Caltech_live14.old4h"
+    },
+    {
+      "id": "T.JPL_legacy.old4h",
+      "family": "T",
+      "condition": "JPL_legacy",
+      "arm": "old4h",
+      "label_ko": "내부 4시간 v2",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": null
+    },
+    {
+      "id": "T.JPL_legacy.tariff6h",
+      "family": "T",
+      "condition": "JPL_legacy",
+      "arm": "tariff6h",
+      "label_ko": "내부 6시간 요금 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_legacy.old4h"
+    },
+    {
+      "id": "T.JPL_legacy.frozen4",
+      "family": "T",
+      "condition": "JPL_legacy",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_legacy.old4h"
+    },
+    {
+      "id": "T.JPL_legacy.sLLFgrid",
+      "family": "T",
+      "condition": "JPL_legacy",
+      "arm": "sLLFgrid",
+      "label_ko": "sLLF 선호 전류에 공통 설비 제약을 적용",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_legacy.old4h"
+    },
+    {
+      "id": "T.JPL_legacy.ASAQC",
+      "family": "T",
+      "condition": "JPL_legacy",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_legacy.old4h"
+    },
+    {
+      "id": "T.JPL_legacy.P0M",
+      "family": "T",
+      "condition": "JPL_legacy",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_legacy.old4h"
+    },
+    {
+      "id": "T.JPL_legacy.P1M",
+      "family": "T",
+      "condition": "JPL_legacy",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_legacy.old4h"
+    },
+    {
+      "id": "T.JPL_legacy.P0T",
+      "family": "T",
+      "condition": "JPL_legacy",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_legacy.old4h"
+    },
+    {
+      "id": "T.JPL_legacy.P1T",
+      "family": "T",
+      "condition": "JPL_legacy",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_legacy.old4h"
+    },
+    {
+      "id": "T.JPL_legacy.FULL",
+      "family": "T",
+      "condition": "JPL_legacy",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_legacy.old4h"
+    },
+    {
+      "id": "T.JPL_legacy.FULLsite",
+      "family": "T",
+      "condition": "JPL_legacy",
+      "arm": "FULLsite",
+      "label_ko": "과거 사이트 자료로만 보정한 전체 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_legacy.old4h"
+    },
+    {
+      "id": "T.JPL_live4.old4h",
+      "family": "T",
+      "condition": "JPL_live4",
+      "arm": "old4h",
+      "label_ko": "내부 4시간 v2",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": null
+    },
+    {
+      "id": "T.JPL_live4.tariff6h",
+      "family": "T",
+      "condition": "JPL_live4",
+      "arm": "tariff6h",
+      "label_ko": "내부 6시간 요금 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live4.old4h"
+    },
+    {
+      "id": "T.JPL_live4.frozen4",
+      "family": "T",
+      "condition": "JPL_live4",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live4.old4h"
+    },
+    {
+      "id": "T.JPL_live4.sLLFgrid",
+      "family": "T",
+      "condition": "JPL_live4",
+      "arm": "sLLFgrid",
+      "label_ko": "sLLF 선호 전류에 공통 설비 제약을 적용",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live4.old4h"
+    },
+    {
+      "id": "T.JPL_live4.ASAQC",
+      "family": "T",
+      "condition": "JPL_live4",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live4.old4h"
+    },
+    {
+      "id": "T.JPL_live4.P0M",
+      "family": "T",
+      "condition": "JPL_live4",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live4.old4h"
+    },
+    {
+      "id": "T.JPL_live4.P1M",
+      "family": "T",
+      "condition": "JPL_live4",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live4.old4h"
+    },
+    {
+      "id": "T.JPL_live4.P0T",
+      "family": "T",
+      "condition": "JPL_live4",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live4.old4h"
+    },
+    {
+      "id": "T.JPL_live4.P1T",
+      "family": "T",
+      "condition": "JPL_live4",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live4.old4h"
+    },
+    {
+      "id": "T.JPL_live4.FULL",
+      "family": "T",
+      "condition": "JPL_live4",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live4.old4h"
+    },
+    {
+      "id": "T.JPL_live4.FULLsite",
+      "family": "T",
+      "condition": "JPL_live4",
+      "arm": "FULLsite",
+      "label_ko": "과거 사이트 자료로만 보정한 전체 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live4.old4h"
+    },
+    {
+      "id": "T.JPL_live14.old4h",
+      "family": "T",
+      "condition": "JPL_live14",
+      "arm": "old4h",
+      "label_ko": "내부 4시간 v2",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": null
+    },
+    {
+      "id": "T.JPL_live14.tariff6h",
+      "family": "T",
+      "condition": "JPL_live14",
+      "arm": "tariff6h",
+      "label_ko": "내부 6시간 요금 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live14.old4h"
+    },
+    {
+      "id": "T.JPL_live14.frozen4",
+      "family": "T",
+      "condition": "JPL_live14",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live14.old4h"
+    },
+    {
+      "id": "T.JPL_live14.sLLFgrid",
+      "family": "T",
+      "condition": "JPL_live14",
+      "arm": "sLLFgrid",
+      "label_ko": "sLLF 선호 전류에 공통 설비 제약을 적용",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live14.old4h"
+    },
+    {
+      "id": "T.JPL_live14.ASAQC",
+      "family": "T",
+      "condition": "JPL_live14",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live14.old4h"
+    },
+    {
+      "id": "T.JPL_live14.P0M",
+      "family": "T",
+      "condition": "JPL_live14",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live14.old4h"
+    },
+    {
+      "id": "T.JPL_live14.P1M",
+      "family": "T",
+      "condition": "JPL_live14",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live14.old4h"
+    },
+    {
+      "id": "T.JPL_live14.P0T",
+      "family": "T",
+      "condition": "JPL_live14",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live14.old4h"
+    },
+    {
+      "id": "T.JPL_live14.P1T",
+      "family": "T",
+      "condition": "JPL_live14",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live14.old4h"
+    },
+    {
+      "id": "T.JPL_live14.FULL",
+      "family": "T",
+      "condition": "JPL_live14",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live14.old4h"
+    },
+    {
+      "id": "T.JPL_live14.FULLsite",
+      "family": "T",
+      "condition": "JPL_live14",
+      "arm": "FULLsite",
+      "label_ko": "과거 사이트 자료로만 보정한 전체 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "JPL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.JPL_live14.old4h"
+    },
+    {
+      "id": "T.NREL_legacy.old4h",
+      "family": "T",
+      "condition": "NREL_legacy",
+      "arm": "old4h",
+      "label_ko": "내부 4시간 v2",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": null
+    },
+    {
+      "id": "T.NREL_legacy.tariff6h",
+      "family": "T",
+      "condition": "NREL_legacy",
+      "arm": "tariff6h",
+      "label_ko": "내부 6시간 요금 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_legacy.old4h"
+    },
+    {
+      "id": "T.NREL_legacy.frozen4",
+      "family": "T",
+      "condition": "NREL_legacy",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_legacy.old4h"
+    },
+    {
+      "id": "T.NREL_legacy.sLLFgrid",
+      "family": "T",
+      "condition": "NREL_legacy",
+      "arm": "sLLFgrid",
+      "label_ko": "sLLF 선호 전류에 공통 설비 제약을 적용",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_legacy.old4h"
+    },
+    {
+      "id": "T.NREL_legacy.ASAQC",
+      "family": "T",
+      "condition": "NREL_legacy",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_legacy.old4h"
+    },
+    {
+      "id": "T.NREL_legacy.P0M",
+      "family": "T",
+      "condition": "NREL_legacy",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_legacy.old4h"
+    },
+    {
+      "id": "T.NREL_legacy.P1M",
+      "family": "T",
+      "condition": "NREL_legacy",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_legacy.old4h"
+    },
+    {
+      "id": "T.NREL_legacy.P0T",
+      "family": "T",
+      "condition": "NREL_legacy",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_legacy.old4h"
+    },
+    {
+      "id": "T.NREL_legacy.P1T",
+      "family": "T",
+      "condition": "NREL_legacy",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_legacy.old4h"
+    },
+    {
+      "id": "T.NREL_legacy.FULL",
+      "family": "T",
+      "condition": "NREL_legacy",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_legacy.old4h"
+    },
+    {
+      "id": "T.NREL_legacy.FULLsite",
+      "family": "T",
+      "condition": "NREL_legacy",
+      "arm": "FULLsite",
+      "label_ko": "과거 사이트 자료로만 보정한 전체 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "legacy",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_legacy.old4h"
+    },
+    {
+      "id": "T.NREL_live4.old4h",
+      "family": "T",
+      "condition": "NREL_live4",
+      "arm": "old4h",
+      "label_ko": "내부 4시간 v2",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": null
+    },
+    {
+      "id": "T.NREL_live4.tariff6h",
+      "family": "T",
+      "condition": "NREL_live4",
+      "arm": "tariff6h",
+      "label_ko": "내부 6시간 요금 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live4.old4h"
+    },
+    {
+      "id": "T.NREL_live4.frozen4",
+      "family": "T",
+      "condition": "NREL_live4",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live4.old4h"
+    },
+    {
+      "id": "T.NREL_live4.sLLFgrid",
+      "family": "T",
+      "condition": "NREL_live4",
+      "arm": "sLLFgrid",
+      "label_ko": "sLLF 선호 전류에 공통 설비 제약을 적용",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live4.old4h"
+    },
+    {
+      "id": "T.NREL_live4.ASAQC",
+      "family": "T",
+      "condition": "NREL_live4",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live4.old4h"
+    },
+    {
+      "id": "T.NREL_live4.P0M",
+      "family": "T",
+      "condition": "NREL_live4",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live4.old4h"
+    },
+    {
+      "id": "T.NREL_live4.P1M",
+      "family": "T",
+      "condition": "NREL_live4",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live4.old4h"
+    },
+    {
+      "id": "T.NREL_live4.P0T",
+      "family": "T",
+      "condition": "NREL_live4",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live4.old4h"
+    },
+    {
+      "id": "T.NREL_live4.P1T",
+      "family": "T",
+      "condition": "NREL_live4",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live4.old4h"
+    },
+    {
+      "id": "T.NREL_live4.FULL",
+      "family": "T",
+      "condition": "NREL_live4",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live4.old4h"
+    },
+    {
+      "id": "T.NREL_live4.FULLsite",
+      "family": "T",
+      "condition": "NREL_live4",
+      "arm": "FULLsite",
+      "label_ko": "과거 사이트 자료로만 보정한 전체 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live4",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live4.old4h"
+    },
+    {
+      "id": "T.NREL_live14.old4h",
+      "family": "T",
+      "condition": "NREL_live14",
+      "arm": "old4h",
+      "label_ko": "내부 4시간 v2",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": null
+    },
+    {
+      "id": "T.NREL_live14.tariff6h",
+      "family": "T",
+      "condition": "NREL_live14",
+      "arm": "tariff6h",
+      "label_ko": "내부 6시간 요금 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live14.old4h"
+    },
+    {
+      "id": "T.NREL_live14.frozen4",
+      "family": "T",
+      "condition": "NREL_live14",
+      "arm": "frozen4",
+      "label_ko": "기존 동결 정책, 국소 재배분 기회 최대 4회",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live14.old4h"
+    },
+    {
+      "id": "T.NREL_live14.sLLFgrid",
+      "family": "T",
+      "condition": "NREL_live14",
+      "arm": "sLLFgrid",
+      "label_ko": "sLLF 선호 전류에 공통 설비 제약을 적용",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live14.old4h"
+    },
+    {
+      "id": "T.NREL_live14.ASAQC",
+      "family": "T",
+      "condition": "NREL_live14",
+      "arm": "ASAQC",
+      "label_ko": "공개 ASA-QC 원 목적과 재계획",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live14.old4h"
+    },
+    {
+      "id": "T.NREL_live14.P0M",
+      "family": "T",
+      "condition": "NREL_live14",
+      "arm": "P0M",
+      "label_ko": "물리 예측과 목적함수를 맞춘 ASA 기반 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live14.old4h"
+    },
+    {
+      "id": "T.NREL_live14.P1M",
+      "family": "T",
+      "condition": "NREL_live14",
+      "arm": "P1M",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 MPC",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live14.old4h"
+    },
+    {
+      "id": "T.NREL_live14.P0T",
+      "family": "T",
+      "condition": "NREL_live14",
+      "arm": "P0T",
+      "label_ko": "물리 예측과 TwinResolve 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live14.old4h"
+    },
+    {
+      "id": "T.NREL_live14.P1T",
+      "family": "T",
+      "condition": "NREL_live14",
+      "arm": "P1T",
+      "label_ko": "PHT·방향별 전류 잔차 LSTM과 같은 국소 재평가",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live14.old4h"
+    },
+    {
+      "id": "T.NREL_live14.FULL",
+      "family": "T",
+      "condition": "NREL_live14",
+      "arm": "FULL",
+      "label_ko": "P1T와 공동 조회·응답 구간 보정·설비 그래프를 결합한 사전 고정 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live14.old4h"
+    },
+    {
+      "id": "T.NREL_live14.FULLsite",
+      "family": "T",
+      "condition": "NREL_live14",
+      "arm": "FULLsite",
+      "label_ko": "과거 사이트 자료로만 보정한 전체 정책",
+      "status": "conditional_data",
+      "factors": {
+        "site": "NREL",
+        "plant": "live14",
+        "score_targets": [
+          "declared_timestamped",
+          "delivered_proxy"
+        ]
+      },
+      "reference": "T.NREL_live14.old4h"
+    },
+    {
+      "id": "I.siteBlocks.reference",
+      "family": "I",
+      "condition": "siteBlocks",
+      "arm": "reference",
+      "label_ko": "개발에서 동결한 실행 가능한 강한 공개 정책",
+      "status": "conditional_prospective",
+      "factors": {},
+      "reference": null
+    },
+    {
+      "id": "I.siteBlocks.FULL",
+      "family": "I",
+      "condition": "siteBlocks",
+      "arm": "FULL",
+      "label_ko": "동결한 전체 정책",
+      "status": "conditional_prospective",
+      "factors": {},
+      "reference": "I.siteBlocks.reference"
+    }
+  ],
+  "named_contrasts": [
+    {
+      "id": "release.normal.H0735.FULL",
+      "condition": "normal",
+      "inference_family": "full_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.H0735",
+      "candidate": "B.normal.FULL"
+    },
+    {
+      "id": "release.normal.select38.FULL",
+      "condition": "normal",
+      "inference_family": "full_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.select38",
+      "candidate": "B.normal.FULL"
+    },
+    {
+      "id": "release.normal.frozen4.FULL",
+      "condition": "normal",
+      "inference_family": "full_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.frozen4",
+      "candidate": "B.normal.FULL"
+    },
+    {
+      "id": "release.normal.P0M.FULL",
+      "condition": "normal",
+      "inference_family": "full_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.P0M",
+      "candidate": "B.normal.FULL"
+    },
+    {
+      "id": "release.normal.ASAQC.FULL",
+      "condition": "normal",
+      "inference_family": "full_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.ASAQC",
+      "candidate": "B.normal.FULL"
+    },
+    {
+      "id": "release.normal.sLLFgrid.FULL",
+      "condition": "normal",
+      "inference_family": "full_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.sLLFgrid",
+      "candidate": "B.normal.FULL"
+    },
+    {
+      "id": "factor.normal.P0M.P1M",
+      "condition": "normal",
+      "inference_family": "factor_10",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.P0M",
+      "candidate": "B.normal.P1M"
+    },
+    {
+      "id": "factor.normal.P0T.P1T",
+      "condition": "normal",
+      "inference_family": "factor_10",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.P0T",
+      "candidate": "B.normal.P1T"
+    },
+    {
+      "id": "factor.normal.P0M.P0T",
+      "condition": "normal",
+      "inference_family": "factor_10",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.P0M",
+      "candidate": "B.normal.P0T"
+    },
+    {
+      "id": "factor.normal.P1M.P1T",
+      "condition": "normal",
+      "inference_family": "factor_10",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.P1M",
+      "candidate": "B.normal.P1T"
+    },
+    {
+      "id": "interaction.normal",
+      "condition": "normal",
+      "inference_family": "factor_10",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "positive_synergy_two_sided",
+      "linear_weights": {
+        "B.normal.P1M": 1,
+        "B.normal.P1T": -1,
+        "B.normal.P0M": -1,
+        "B.normal.P0T": 1
+      }
+    },
+    {
+      "id": "secondary.normal.frozen1.frozen4",
+      "condition": "normal",
+      "inference_family": "descriptive",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.frozen1",
+      "candidate": "B.normal.frozen4"
+    },
+    {
+      "id": "secondary.normal.mix50.frozen4",
+      "condition": "normal",
+      "inference_family": "descriptive",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.mix50",
+      "candidate": "B.normal.frozen4"
+    },
+    {
+      "id": "secondary.normal.tariff6h.FULL",
+      "condition": "normal",
+      "inference_family": "descriptive",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.tariff6h",
+      "candidate": "B.normal.FULL"
+    },
+    {
+      "id": "secondary.normal.costmix.FULL",
+      "condition": "normal",
+      "inference_family": "descriptive",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.costmix",
+      "candidate": "B.normal.FULL"
+    },
+    {
+      "id": "secondary.normal.neutral6h.FULL",
+      "condition": "normal",
+      "inference_family": "descriptive",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.neutral6h",
+      "candidate": "B.normal.FULL"
+    },
+    {
+      "id": "secondary.normal.P1T.FULL",
+      "condition": "normal",
+      "inference_family": "descriptive",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.normal.P1T",
+      "candidate": "B.normal.FULL"
+    },
+    {
+      "id": "release.stress.H0735.FULL",
+      "condition": "stress",
+      "inference_family": "full_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.H0735",
+      "candidate": "B.stress.FULL"
+    },
+    {
+      "id": "release.stress.select38.FULL",
+      "condition": "stress",
+      "inference_family": "full_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.select38",
+      "candidate": "B.stress.FULL"
+    },
+    {
+      "id": "release.stress.frozen4.FULL",
+      "condition": "stress",
+      "inference_family": "full_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.frozen4",
+      "candidate": "B.stress.FULL"
+    },
+    {
+      "id": "release.stress.P0M.FULL",
+      "condition": "stress",
+      "inference_family": "full_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.P0M",
+      "candidate": "B.stress.FULL"
+    },
+    {
+      "id": "release.stress.ASAQC.FULL",
+      "condition": "stress",
+      "inference_family": "full_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.ASAQC",
+      "candidate": "B.stress.FULL"
+    },
+    {
+      "id": "release.stress.sLLFgrid.FULL",
+      "condition": "stress",
+      "inference_family": "full_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.sLLFgrid",
+      "candidate": "B.stress.FULL"
+    },
+    {
+      "id": "factor.stress.P0M.P1M",
+      "condition": "stress",
+      "inference_family": "factor_10",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.P0M",
+      "candidate": "B.stress.P1M"
+    },
+    {
+      "id": "factor.stress.P0T.P1T",
+      "condition": "stress",
+      "inference_family": "factor_10",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.P0T",
+      "candidate": "B.stress.P1T"
+    },
+    {
+      "id": "factor.stress.P0M.P0T",
+      "condition": "stress",
+      "inference_family": "factor_10",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.P0M",
+      "candidate": "B.stress.P0T"
+    },
+    {
+      "id": "factor.stress.P1M.P1T",
+      "condition": "stress",
+      "inference_family": "factor_10",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.P1M",
+      "candidate": "B.stress.P1T"
+    },
+    {
+      "id": "interaction.stress",
+      "condition": "stress",
+      "inference_family": "factor_10",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "positive_synergy_two_sided",
+      "linear_weights": {
+        "B.stress.P1M": 1,
+        "B.stress.P1T": -1,
+        "B.stress.P0M": -1,
+        "B.stress.P0T": 1
+      }
+    },
+    {
+      "id": "secondary.stress.frozen1.frozen4",
+      "condition": "stress",
+      "inference_family": "descriptive",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.frozen1",
+      "candidate": "B.stress.frozen4"
+    },
+    {
+      "id": "secondary.stress.mix50.frozen4",
+      "condition": "stress",
+      "inference_family": "descriptive",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.mix50",
+      "candidate": "B.stress.frozen4"
+    },
+    {
+      "id": "secondary.stress.tariff6h.FULL",
+      "condition": "stress",
+      "inference_family": "descriptive",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.tariff6h",
+      "candidate": "B.stress.FULL"
+    },
+    {
+      "id": "secondary.stress.costmix.FULL",
+      "condition": "stress",
+      "inference_family": "descriptive",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.costmix",
+      "candidate": "B.stress.FULL"
+    },
+    {
+      "id": "secondary.stress.neutral6h.FULL",
+      "condition": "stress",
+      "inference_family": "descriptive",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.neutral6h",
+      "candidate": "B.stress.FULL"
+    },
+    {
+      "id": "secondary.stress.P1T.FULL",
+      "condition": "stress",
+      "inference_family": "descriptive",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "B.stress.P1T",
+      "candidate": "B.stress.FULL"
+    },
+    {
+      "id": "component.normal.wall_pairedABC_4.pht_pairedABC_4",
+      "condition": "normal",
+      "inference_family": "component_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "A.normal.wall_pairedABC_4",
+      "candidate": "A.normal.pht_pairedABC_4"
+    },
+    {
+      "id": "component.normal.pht_direct_4.pht_pairedABC_4",
+      "condition": "normal",
+      "inference_family": "component_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "A.normal.pht_direct_4",
+      "candidate": "A.normal.pht_pairedABC_4"
+    },
+    {
+      "id": "component.normal.pht_pairedABC_1.pht_pairedABC_4",
+      "condition": "normal",
+      "inference_family": "component_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "A.normal.pht_pairedABC_1",
+      "candidate": "A.normal.pht_pairedABC_4"
+    },
+    {
+      "id": "component.normal.directRate.pht_pairedABC_4",
+      "condition": "normal",
+      "inference_family": "component_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "A.normal.directRate",
+      "candidate": "A.normal.pht_pairedABC_4"
+    },
+    {
+      "id": "component.normal.directHarm.pht_pairedABC_4",
+      "condition": "normal",
+      "inference_family": "component_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "A.normal.directHarm",
+      "candidate": "A.normal.pht_pairedABC_4"
+    },
+    {
+      "id": "component.normal.independentWorld.pht_pairedABC_4",
+      "condition": "normal",
+      "inference_family": "component_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "A.normal.independentWorld",
+      "candidate": "A.normal.pht_pairedABC_4"
+    },
+    {
+      "id": "component.stress.wall_pairedABC_4.pht_pairedABC_4",
+      "condition": "stress",
+      "inference_family": "component_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "A.stress.wall_pairedABC_4",
+      "candidate": "A.stress.pht_pairedABC_4"
+    },
+    {
+      "id": "component.stress.pht_direct_4.pht_pairedABC_4",
+      "condition": "stress",
+      "inference_family": "component_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "A.stress.pht_direct_4",
+      "candidate": "A.stress.pht_pairedABC_4"
+    },
+    {
+      "id": "component.stress.pht_pairedABC_1.pht_pairedABC_4",
+      "condition": "stress",
+      "inference_family": "component_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "A.stress.pht_pairedABC_1",
+      "candidate": "A.stress.pht_pairedABC_4"
+    },
+    {
+      "id": "component.stress.directRate.pht_pairedABC_4",
+      "condition": "stress",
+      "inference_family": "component_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "A.stress.directRate",
+      "candidate": "A.stress.pht_pairedABC_4"
+    },
+    {
+      "id": "component.stress.directHarm.pht_pairedABC_4",
+      "condition": "stress",
+      "inference_family": "component_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "A.stress.directHarm",
+      "candidate": "A.stress.pht_pairedABC_4"
+    },
+    {
+      "id": "component.stress.independentWorld.pht_pairedABC_4",
+      "condition": "stress",
+      "inference_family": "component_12",
+      "endpoint": "U_kWh_per_session",
+      "orientation": "lower_candidate",
+      "reference": "A.stress.independentWorld",
+      "candidate": "A.stress.pht_pairedABC_4"
+    }
+  ],
+  "data_products": [
+    "field prediction",
+    "synthetic counterfactual dispatch",
+    "calendar replay",
+    "randomized prospective operations"
+  ],
+  "sources": {
+    "prior_results": "https://chatgpt.com/library?file_id=libfile_fde3_f-a0879716a7bc8191926342caa83fd838_ff6a3d996f2c8191b0fad313f27925d8&account_id=personal",
+    "ASA_paper": "https://authors.library.caltech.edu/records/f00wy-s1473",
+    "adacharge": "https://github.com/caltech-netlab/adacharge",
+    "ACN_public_fixtures": "https://github.com/caltech-netlab/acnportal-experiments",
+    "sLLF": "https://arxiv.org/abs/2102.08610",
+    "SustainGym": "https://chrisyeh96.github.io/sustaingym/api/sustaingym/algorithms/evcharging/baselines/index.html",
+    "ACN_Data": "https://ev.caltech.edu/dataset.html",
+    "ChargeX": "https://inl.gov/content/uploads/2023/07/ChargeX_PEV-Charging-Response_Oct2025.pdf",
+    "switchback": "https://arxiv.org/abs/2009.00148"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "exhaustive_geometry": {
+    "networks": 5832,
+    "vehicle_cases": 17496,
+    "distinct_directions_by_vehicle": {
+      "restore_0_postpone_0": 1380,
+      "restore_0_postpone_1": 3324,
+      "restore_1_postpone_1": 12792
+    },
+    "networks_with_a_directional_difference": 2028,
+    "example_unrecoverable": {
+      "(2, 1)": 1,
+      "(1, 1)": 0,
+      "(3, 1)": 2,
+      "(2, 0)": 1,
+      "(2, 2)": 2
+    }
+  },
+  "observed_pilot_steps": {
+    "archive_sha256": "0c561b9ebc93787f91ffb2ad6a5b16ea1ab8cf3573efa0d345d3f1c2b0bda3ac",
+    "previous_caltech_events": 262,
+    "previous_upward_events": 97,
+    "median_pre_step_current_within_amps": {
+      "0.5": {
+        "combined": {
+          "events": 62,
+          "rose": 62,
+          "traces": 43,
+          "traces_with_rise": 43
+        },
+        "2019": {
+          "events": 53,
+          "rose": 53,
+          "traces": 34,
+          "traces_with_rise": 34
+        },
+        "2020": {
+          "events": 9,
+          "rose": 9,
+          "traces": 9,
+          "traces_with_rise": 9
+        }
+      },
+      "1.0": {
+        "combined": {
+          "events": 72,
+          "rose": 71,
+          "traces": 48,
+          "traces_with_rise": 48
+        },
+        "2019": {
+          "events": 63,
+          "rose": 62,
+          "traces": 39,
+          "traces_with_rise": 39
+        },
+        "2020": {
+          "events": 9,
+          "rose": 9,
+          "traces": 9,
+          "traces_with_rise": 9
+        }
+      },
+      "2.0": {
+        "combined": {
+          "events": 89,
+          "rose": 85,
+          "traces": 51,
+          "traces_with_rise": 51
+        },
+        "2019": {
+          "events": 77,
+          "rose": 75,
+          "traces": 41,
+          "traces_with_rise": 41
+        },
+        "2020": {
+          "events": 12,
+          "rose": 10,
+          "traces": 10,
+          "traces_with_rise": 10
+        }
+      }
+    }
+  }
+}

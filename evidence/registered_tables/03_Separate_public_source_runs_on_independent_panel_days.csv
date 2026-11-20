@@ -1,0 +1,13 @@
+﻿Environment,Policy,Independent panels/days,Unmet kWh/session,Electricity $/session,U reduction with FULL [95% interval]
+Normal,ASAQC,48,7.215,1.9899,"-1.454 [-1.881, -1.066]"
+Stress,ASAQC,48,6.918,1.8403,"-1.437 [-1.899, -1.000]"
+Normal,ASAPM,48,9.811,1.1306,"1.142 [0.544, 1.748]"
+Stress,ASAPM,48,9.198,1.1054,"0.842 [0.281, 1.454]"
+Normal,sustainMPC,48,7.524,1.9514,"-1.145 [-1.560, -0.763]"
+Stress,sustainMPC,48,7.251,1.7764,"-1.104 [-1.542, -0.683]"
+Normal,sLLFgrid,48,7.866,2.1606,"-0.803 [-1.214, -0.411]"
+Stress,sLLFgrid,48,7.562,2.0020,"-0.793 [-1.167, -0.410]"
+Normal,frozen4,48,8.712,1.8708,"0.044 [-0.088, 0.172]"
+Stress,frozen4,48,8.240,1.7850,"-0.115 [-0.301, 0.080]"
+Normal,FULLintegrated,48,8.669,1.8674,Reference
+Stress,FULLintegrated,48,8.355,1.7478,Reference

@@ -1,0 +1,25 @@
+﻿Site,Energy target,Replay policy,Sessions,U,U reduction versus frozen4,Additional cost
+Caltech,Declared demand,frozen4,270,28.548,0.000,0.0000
+Caltech,Declared demand,sLLFgrid,270,27.774,0.774,0.1579
+Caltech,Declared demand,ASAQC,270,27.664,0.884,0.1720
+Caltech,Declared demand,P0T,270,28.500,0.048,-0.0052
+Caltech,Declared demand,FULL,270,28.544,0.004,-0.0169
+Caltech,Declared demand,FULLsite,270,28.517,0.031,0.0077
+Caltech,Historical delivery,frozen4,290,8.515,0.000,0.0000
+Caltech,Historical delivery,sLLFgrid,290,7.797,0.718,0.1473
+Caltech,Historical delivery,ASAQC,290,7.699,0.817,0.1598
+Caltech,Historical delivery,P0T,290,8.470,0.046,-0.0050
+Caltech,Historical delivery,FULL,290,8.511,0.004,-0.0158
+Caltech,Historical delivery,FULLsite,290,8.464,0.052,0.0073
+JPL,Declared demand,frozen4,364,27.196,0.000,0.0000
+JPL,Declared demand,sLLFgrid,364,27.944,-0.748,-0.0368
+JPL,Declared demand,ASAQC,364,28.150,-0.954,-0.0750
+JPL,Declared demand,P0T,364,27.185,0.011,0.0041
+JPL,Declared demand,FULL,364,27.185,0.011,0.0043
+JPL,Declared demand,FULLsite,364,27.159,0.037,0.0112
+JPL,Historical delivery,frozen4,393,9.949,0.000,0.0000
+JPL,Historical delivery,sLLFgrid,393,10.690,-0.741,-0.0369
+JPL,Historical delivery,ASAQC,393,10.876,-0.926,-0.0716
+JPL,Historical delivery,P0T,393,9.942,0.008,0.0032
+JPL,Historical delivery,FULL,393,9.942,0.007,0.0034
+JPL,Historical delivery,FULLsite,393,9.917,0.033,0.0100

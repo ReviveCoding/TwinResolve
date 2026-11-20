@@ -1,0 +1,5 @@
+﻿strategy,first_five_minutes_distinct_plans_per_state,first_fifteen_minutes_distinct_plans_per_state
+Fixed corrections with spare calls used,2.047,2.33
+Evenly spaced distinct integer inputs,2.074,2.332
+Learned probability of new plan,2.102,2.592
+Learned selection prioritizing certified candidates,2.102,2.592

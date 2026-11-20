@@ -1,0 +1,9 @@
+﻿Evaluation sample,Method,Departure-time accuracy,Energy-request accuracy,Two-field accuracy
+Development,hybrid,0.833333333333333,0.666666666666667,0.666666666666667
+Development,qwen,0.75,0.5,0.458333333333333
+Development,rules,1,1,1
+Development,typed,1,1,1
+Holdout,hybrid,0.833333333333333,0.666666666666667,0.666666666666667
+Holdout,qwen,0.625,0.333333333333333,0.125
+Holdout,rules,0.833333333333333,0.666666666666667,0.666666666666667
+Holdout,typed,1,1,1

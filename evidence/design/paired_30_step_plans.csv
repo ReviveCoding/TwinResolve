@@ -1,0 +1,31 @@
+﻿step,physical_time_and_joint_recovery,instrumented_control
+1,"Freeze four-hour v2, the six-hour tariff plan and the cost-adjusted mixture.","Freeze H@0.735, the 38-action selector and the equal mixture."
+2,Decompose gains and losses in a signed vehicle ledger.,"Match actions, information purchases and reallocation opportunities."
+3,Score declared energy and historical delivery separately.,"Pair fleet, tariff, departure and demand across sensitivity conditions."
+4,"Reconstruct commands, measurements and declarations as of each decision time.",Separate startup from changes during active charging.
+5,Measure how often pilot and metered current rise together.,Check site-by-site availability of both command and meter data.
+6,"Distinguish command limitation, possible vehicle limitation, transient response and missing data.",Align identical history by wall time and cumulative command exposure.
+7,Use a censored observation loss where unrestricted acceptance is unknown.,Keep departure on the real clock and re-index only electrical history.
+8,Fit a non-neural baseline with the same observation law.,Define the physical-state scale by cumulative one- and three-slot response.
+9,Derive equivalent exposure time and uncertainty under a standard command.,Retain multiple plausible states where low pilots mask limits and delay.
+10,Replace only the static transition with a PHT-LSTM transition.,Match stable low-current intervals and high-command amounts and counts.
+11,Keep electrical state separate from wall-time departure risk.,Include counterexamples with capacity at or below 8 A and delays of zero or one slot.
+12,Generate joint futures at fleet level.,Compare one long pulse versus repeated equal pulses at the same record budget.
+13,"Fix the reference plan, deferrals and existing recipient promises within each shared future.",Test full waveforms and record totals separately.
+14,"Calculate individual nonrecovery, common loss and competition for spare capacity.",Predict measured response to the actual historical command.
+15,Derive recovery benefit and additional deferral loss from the same loss function.,Use simulated responses to alternative commands only as pretraining targets in this design.
+16,Use extremal cuts to obtain vehicle-level directional targets.,"Compare physics, boosting, MLP and LSTM on identical inputs."
+17,"Test continuous capacity, minimum current, multiple phases and state-dependent taper.",Vary clock count and residual-direction count separately.
+18,Compute the joint value of recovering one vehicle then deferring another.,"Expand plausible response curves, then use metering to correct directions."
+19,Extend the exchange to three or more vehicles while protecting prior promises.,Compute action benefits and harms on the same future.
+20,Connect temporal features to a resource graph and predict bottlenecks and recovery.,Include phase and feeder neighbors in addition to donor and recipient.
+21,Train directional ABC losses and joint-exchange targets.,Apply graph scores only to actions feasible for the integer controller.
+22,Use upper harm and lower benefit for expensive decision errors.,Check whether all currently compatible states imply the same action.
+23,Bound each candidate using feasible allocations and bottleneck lower bounds.,"When they disagree, estimate decision value for behavioral and current records."
+24,Query only when an on-time answer can change a feasible decision.,Select vehicle and record jointly against a strong fixed-type control.
+25,"Cross censoring, physical time, equipment graph and directional targets.",Permit retention of the current plan when information remains insufficient.
+26,Test development-selected candidates under conditions likely to break generalization.,"Pair reading, masking and no-change policies in simulation; score observed actions in field data."
+27,"Compare exact replanning, online schedulers and statistical policies at matched budget.",Estimate lookup and tariff costs; select penalty coefficients in a separate period.
+28,Freeze one candidate and evaluate it on fresh simulated fleets.,Compare direct net gain at matched intervention and matched vehicle-harm rates.
+29,Replay the frozen method chronologically in later periods and held-out sites.,Freeze policies and replay whole days on fresh normal and stress fleets.
+30,Use both evaluations to delimit the algorithmic claim.,Decide adoption separately for the full policy and for each new component.

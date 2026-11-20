@@ -1,0 +1,11 @@
+﻿mode,seed,tasks,next_action_accuracy,four_task_all_correct,training_tokens
+base,0,256,0.25,0,0
+random,17,256,0.25,0,524288
+high_error,17,256,0.25,0,524288
+curriculum,17,256,0.25,0,524288
+random,43,256,0.28515625,0,524288
+high_error,43,256,0.25,0,524288
+curriculum,43,256,0.25,0,524288
+random,97,256,0.2734375,0,524288
+high_error,97,256,0.25,0,524288
+curriculum,97,256,0.25,0,524288

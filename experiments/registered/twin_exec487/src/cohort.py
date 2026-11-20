@@ -1,0 +1,44 @@
+"""Generate independent paired panels from seven preceding days. Evaluation size is locked separately."""
+from pathlib import Path
+import numpy as np, multiprocessing as mp, os, sys, json, hashlib
+HOME=Path(__file__).resolve().parents[1]
+LEG=HOME.parent/'twinresolve_next'
+sys.path.insert(0,str(LEG/'src'))
+import bank,banks4 as b
+NS=int.from_bytes(hashlib.sha256(b'TwinResolve/protocol/2026-11-20/v1').digest()[:4],'little')
+def offer_starts(split,reg,n):
+    return np.random.default_rng([NS,split,reg,95314]).integers(108,157,size=(n,8,2),dtype=np.int16)
+def init(): bank.init(LEG/'input/calibration.csv')
+def panel(task):
+    split,reg,g=task
+    worlds=bank.REF if split==3 else bank.ID
+    xs=[];ys=[];starts=[]
+    for j in range(8):
+        rng=np.random.default_rng([NS,split,reg,g,j,0])
+        h,p=worlds[(8*g+j)%len(worlds)]
+        sh,sp=rng.integers(1,4,2);r=(g+j)%3
+        hist=[bank.fleet(rng,h,p,sh,sp,r,bool(reg)) for _ in range(7)]
+        x,_,_=bank.signals(rng,hist,bool(reg));xs.append(x)
+        ds=[];st=[]
+        for k in range(2):
+            rg=np.random.default_rng([NS,split,reg,g,j,1,k]);d=bank.fleet(rg,h,p,sh,sp,r,bool(reg));ds.append(d)
+            st.append(0)
+        ys.append(ds);starts.append(st)
+    order=np.random.default_rng([NS,split,reg,g,99]).permutation(8)
+    return (np.stack(xs)[order],np.stack(ys)[order],np.array(starts)[order])
+def run(split,reg,n):
+    dest=HOME/'data'/f'cohort_{split}_{reg}.npz'
+    if dest.exists():
+        with np.load(dest) as f:
+            if len(f['x'])==n:return
+    with mp.get_context('fork').Pool(int(os.environ.get('WORKERS','4')),initializer=init) as pool:
+        out=list(pool.imap(panel,[(split,reg,g) for g in range(n)],chunksize=4))
+    x,y,st=map(np.stack,zip(*out));np.savez_compressed(dest,x=x.astype('f4'),day=y,start=offer_starts(split,reg,n))
+    print(split,reg,len(x),flush=True)
+if __name__=='__main__':
+    if sys.argv[1]=='setup':
+        for s,n in [(1,256),(2,256),(0,1024)]:
+            for r in (0,1):run(s,r,n)
+    else:
+        counts=json.loads((HOME/'data'/'size_lock.json').read_text())['panels']
+        for r,n in enumerate(counts):run(3,r,n)

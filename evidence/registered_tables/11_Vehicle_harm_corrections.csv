@@ -1,0 +1,5 @@
+﻿Environment,Vehicle harm against four-hour reference,Superseded figure,Corrected estimate [95% interval]
+Normal,Vehicles harmed by more than 0.1 kWh (%),37.384,"24.490 [24.355, 24.621]"
+Normal,Worst-decile mean additional unmet energy (kWh),27.779,"3.140 [3.112, 3.168]"
+Stress,Vehicles harmed by more than 0.1 kWh (%),36.886,"23.764 [23.642, 23.884]"
+Stress,Worst-decile mean additional unmet energy (kWh),28.433,"3.931 [3.902, 3.961]"

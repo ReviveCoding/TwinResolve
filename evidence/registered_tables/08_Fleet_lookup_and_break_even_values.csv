@@ -1,0 +1,11 @@
+﻿Environment,Fleet lookup policy,U,Gain over no lookup,Break-even value per lookup (kWh equivalent)
+Normal,none,8.66726,0.00000,Not applicable
+Normal,fixedType_4,8.66988,-0.00262,-0.0419
+Normal,joint_2,8.66796,-0.00070,-0.0224
+Normal,joint_4,8.66967,-0.00241,-0.0386
+Normal,noContrast_4,8.66967,-0.00241,-0.0385
+Stress,none,8.70624,0.00000,Not applicable
+Stress,fixedType_4,8.70665,-0.00041,-0.0066
+Stress,joint_2,8.70457,0.00168,0.0536
+Stress,joint_4,8.70567,0.00057,0.0092
+Stress,noContrast_4,8.70760,-0.00135,-0.0217

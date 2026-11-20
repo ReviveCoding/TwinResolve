@@ -1,0 +1,11 @@
+﻿Model,Development MAE,Later-period MAE
+Hold last meter,3.439,1.376
+Directional physics,2.040,0.772
+Direct boosting,1.683,1.229
+Boosted physical residual,1.852,0.989
+MLP on two flattened clocks,1.702,0.917
+MLP with physical residual,1.839,0.962
+Wall-clock LSTM,1.746,1.038
+Dual-clock LSTM,1.633,0.989
+Dual-clock physical residual,1.726,0.947
+Dual-clock directional residual,1.711,0.759

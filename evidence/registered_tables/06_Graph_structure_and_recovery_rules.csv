@@ -1,0 +1,23 @@
+﻿Environment,Reallocation score or recovery rule,U,Cost,Actual interventions/day
+normal,set,8.62533,1.72471,2.9319
+normal,graph,8.62586,1.72467,2.9235
+normal,shuffle,8.62531,1.72471,2.9341
+normal,noPhase,8.62533,1.72471,2.9319
+normal,noFeeder,8.62666,1.72457,3.0553
+normal,tcnSet,8.62747,1.72453,3.1130
+normal,statExact,8.64063,1.72345,0.0161
+normal,lstmExact,8.67221,1.72003,0.3071
+normal,resetDebt,8.64063,1.72345,0.0164
+normal,independentRepair,8.64063,1.72345,0.0161
+normal,finiteDiff,8.64063,1.72345,0.0000
+phaseBottleneck,set,8.86410,1.67920,3.0061
+phaseBottleneck,graph,8.86476,1.67918,3.0332
+phaseBottleneck,shuffle,8.86416,1.67921,3.0281
+phaseBottleneck,noPhase,8.86410,1.67920,3.0061
+phaseBottleneck,noFeeder,8.86546,1.67912,3.1857
+phaseBottleneck,tcnSet,8.86627,1.67902,3.1998
+phaseBottleneck,statExact,8.88106,1.67756,0.0163
+phaseBottleneck,lstmExact,8.91100,1.67412,0.2997
+phaseBottleneck,resetDebt,8.88106,1.67756,0.0167
+phaseBottleneck,independentRepair,8.88106,1.67756,0.0163
+phaseBottleneck,finiteDiff,8.88106,1.67756,0.0000

@@ -1,0 +1,4 @@
+﻿Site,Observation period,Pilot events,Sessions,Response observed,Median response sec,Response p90 sec,Inter-sample gap sec
+caltech,2019-05-01,121,26,87,0,4,4
+caltech,2019-09-01,93,28,56,0,7.5,4
+caltech,2020-02-01,48,15,17,0,4,4

@@ -1,0 +1,82 @@
+{
+  "control": {
+    "archive": "TwinResolve_Cloud_Results_20261120.zip",
+    "sha256": "9a80ba01f789a8d13956004c773c656d9c465b13b01b55790c0a6136bfd0ae6d",
+    "source_files": 38
+  },
+  "digital_twin": {
+    "archive": "TwinResolve_Experiment_Package.zip",
+    "sha256": "f3b72d0d1c3bcc920e45afd0e7594500bf87aa3c63e427c1886ee31cb4d56af9",
+    "source_files": 22
+  },
+  "followup_analysis": {
+    "archive": "TwinResolve_Followup_Evidence.zip",
+    "sha256": "3be26c5174f70390e5701ed95468c1ab873f6aabc9590864ce776a883fc08ae1",
+    "source_files": 5
+  },
+  "geometry": {
+    "archive": "TwinResolve_Algorithm_Checks.zip",
+    "sha256": "2bfe384f9b3f855607ff2fe078a6593dea46ede769c0f36da1d5fe6d240d5836",
+    "source_files": 3
+  },
+  "interventions": {
+    "archive": "TwinResolve_Experiments_and_Data.zip",
+    "sha256": "5687e193b347e0b34ca85120d08e9a621c5dcbee1caba3a24fc7139f3bbaa673",
+    "source_files": 49
+  },
+  "metered": {
+    "archive": "TwinResolve_Dispatch_Expansion_Results.zip",
+    "sha256": "2495b98ffb7e0e943ef889fbb02bddf0feb81b03ba74fa9946ba1541edc3bb27",
+    "source_files": 12
+  },
+  "operating": {
+    "archive": "TwinResolve_Operating_Analysis_Reproduction.zip",
+    "sha256": "d0a4ed0a497d5abd881ee04229ac2ee30dec70a5718cbd56f36d013fc8a291d6",
+    "source_files": 2
+  },
+  "planning": {
+    "archive": "TwinResolve_Followup_Reproduction.zip",
+    "sha256": "ef1b6e365def2b28e2afb8ed9f4cf7b7a7db832e071385d33dc847b0b1dda3e1",
+    "source_files": 20
+  },
+  "registered": {
+    "archive": "TwinResolve_Experiment_Evidence.zip",
+    "sha256": "0bcd5bdc6a18e9221975583a5773dff0cd4d189af4d90ee353c5cceef2f48a27",
+    "source_files": 105
+  },
+  "repeated_futures": {
+    "archive": "TwinResolve_v2_Diagnostic_Evidence.zip",
+    "sha256": "02f7b85edcf5058dc05a7498ef969f6240aba29a853b7df0aa886ff3790c60f0",
+    "source_files": 8
+  },
+  "selector": {
+    "archive": "TwinResolve_Reproducible_Experiments.zip",
+    "sha256": "c36fc4e29dd9a93b093223902f3c8a03f7053e37117a12dfc4982bca26b04e99",
+    "source_files": 37
+  },
+  "slices": {
+    "archive": "TwinResolve_Slice_Evidence.zip",
+    "sha256": "24495c135eb91ccf6b9061a3100616d337e6c12aa2081140c9125a01f573110a",
+    "source_files": 10
+  },
+  "solutions": {
+    "archive": "TwinResolve_Solution_Experiments.zip",
+    "sha256": "0c561b9ebc93787f91ffb2ad6a5b16ea1ab8cf3573efa0d345d3f1c2b0bda3ac",
+    "source_files": 33
+  },
+  "transfer": {
+    "archive": "TwinResolve_Research_Transfer_Experiments.zip",
+    "sha256": "378b48428b05308b629f1971becbfe040f5cd173b2dac1d71f2379e25a287398",
+    "source_files": 17
+  },
+  "two_clock": {
+    "archive": "TwinResolve_PHT_ABC_DL_Experiments.zip",
+    "sha256": "052e0c89c4449e94b4510295629dc6819df6614177ebf34117be63b4ded8c2b4",
+    "source_files": 8
+  },
+  "vehicle_slices": {
+    "archive": "TwinResolve_Vehicle_Slices.zip",
+    "sha256": "9b9aaa6e44998f8df4b47fc8dea1aca4660c777cc4500e59b9916b1a28f7bc68",
+    "source_files": 4
+  }
+}

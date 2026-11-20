@@ -1,0 +1,16 @@
+﻿Family,Question,Registered cells,Matched scope,Limited execution,No new numerical run
+R,Replay of earlier results,6,5,0,1
+K,Public reference parity checks,9,9,0,0
+F,Field current forecasting,32,16,16,0
+B,Primary dispatch comparisons,46,22,24,0
+A,Reallocation component ablations,30,0,30,0
+E,Current-interval calibration,10,0,10,0
+G,Equipment graph and recovery,22,0,22,0
+P,Delay identification with pulses,18,18,0,0
+V,Two-vehicle record lookup,21,21,0,0
+Q,Fleet record lookup,30,0,30,0
+S,Equipment and information stress,128,26,102,0
+C,Cost multiplier,24,0,24,0
+O,Exact solutions and lower bounds,10,6,4,0
+T,Site calendar replay,99,0,66,33
+I,Prospective field crossover,2,0,0,2

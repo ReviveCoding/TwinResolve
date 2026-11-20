@@ -1,0 +1,5 @@
+﻿Evaluation sample,Method,Request count,Both correct count
+Development,clause_rules,24,24
+Development,original_rules,24,24
+Holdout,clause_rules,24,24
+Holdout,original_rules,24,16

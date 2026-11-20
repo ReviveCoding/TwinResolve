@@ -1,0 +1,12 @@
+﻿Component change,"Normal U reduction [95% interval], kWh/session",Stress U reduction [95% interval]
+Replace predictor: P0M to P1M,"-0.03173 [-0.03299, -0.03049]","-0.03566 [-0.03684, -0.03446]"
+Replace predictor: P0T to P1T,"-0.03370 [-0.03498, -0.03244]","-0.03732 [-0.03850, -0.03613]"
+Fixed physical predictor: M to T,"0.01515 [0.01479, 0.01551]","0.01945 [0.01914, 0.01975]"
+Fixed LSTM: M to T,"0.01318 [0.01272, 0.01362]","0.01778 [0.01739, 0.01818]"
+Predictor by controller interaction,"-0.00197 [-0.00235, -0.00160]","-0.00166 [-0.00197, -0.00135]"
+One to four reviews with PHT and ABC,"0.01175 [0.01147, 0.01204]","0.01514 [0.01488, 0.01540]"
+"Wall clock to PHT, ABC held fixed","0.00055 [0.00036, 0.00074]","0.00084 [0.00068, 0.00100]"
+"Direct net gain to ABC, PHT held fixed","0.00008 [0.00005, 0.00011]","0.00006 [0.00003, 0.00008]"
+Intervention-matched direct model to ABC,"0.00007 [0.00003, 0.00012]","0.00008 [0.00004, 0.00011]"
+Harm-matched direct model to ABC,"0.00008 [0.00004, 0.00013]","0.00000 [-0.00005, 0.00006]"
+Independent-future to same-future targets,"0.00362 [0.00330, 0.00395]","0.00391 [0.00366, 0.00417]"

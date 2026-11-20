@@ -1,0 +1,8 @@
+﻿model,engine,configuration,last_stage,completed_scored_requests,runtime_log
+Qwen3-4B AWQ,vLLM,"Original model, CPU distributed initialization",One CPU worker started. Process ended during device weight loading,0,final_vllm4_on.log
+Qwen3-4B AWQ,vLLM,"22 files, sharded process group",Process ended during weight loading,0,vllm_dense4_on.log
+Qwen3-4B AWQ,vLLM,File-backed weights,Ended in postprocessing after loading 22 files,0,mapped_vllm4_on.log
+Qwen3-4B AWQ,vLLM,File-backed weights and postprocessing kernel outputs,Ended after loading 22 files and copying at least 48 quantized layers,0,last_vllm4_on.log
+Qwen3-4B AWQ,Transformers,CPU Torch 2.15·GPT-QModel,Ended on warm-up after loading model,0,hf4_15.log
+Qwen3-4B AWQ,Transformers,CPU/disk offload,Ended on warm-up after loading model,0,hf4_offload.log
+Qwen3-4B AWQ,Transformers,Disk and per-call dequantization,Native path for 252 quantized layers. Ended in warm-up,0,hf4_reference.log
