@@ -7,18 +7,14 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "experiments/transfer/TwinResolve_Research_Transfer/src"))
-sys.path.insert(0, str(ROOT / "experiments/interventions/TwinResolve/src"))
-import physical
+REFERENCE = ROOT / "evidence/interventions/reference.csv"
 
 
-def verify():
-    with TemporaryDirectory() as tmp:
-        output = Path(tmp)
-        physical.run(output)
-        actual = pd.read_csv(output / "latent_physics.csv")
+def check_results(result_file):
+    # "null" is the intervention name for the zero-effect control.
+    actual = pd.read_csv(result_file, keep_default_na=False)
     actual = actual.loc[actual.subset.eq("all")]
-    expected = pd.read_csv(ROOT / "evidence/interventions/reference.csv")
+    expected = pd.read_csv(REFERENCE, keep_default_na=False)
     keys = ["seed", "effect_loss", "intervention"]
     actual, expected = (frame.set_index(keys, verify_integrity=True).sort_index() for frame in (actual, expected))
     pd.testing.assert_index_equal(actual.index, expected.index)
@@ -34,6 +30,18 @@ def verify():
     np.testing.assert_allclose(rank4, reference, rtol=0, atol=0.02)
     if not (rank4[True] < rank4[False]).all():
         raise ValueError("Matched-donor loss did not improve rank-4 effect MAE for every registered seed")
+    return rank4
+
+
+def verify():
+    sys.path.insert(0, str(ROOT / "experiments/transfer/TwinResolve_Research_Transfer/src"))
+    sys.path.insert(0, str(ROOT / "experiments/interventions/TwinResolve/src"))
+    import physical
+
+    with TemporaryDirectory() as tmp:
+        output = Path(tmp)
+        physical.run(output)
+        rank4 = check_results(output / "latent_physics.csv")
     print(rank4.rename(columns={False: "no_effect_loss_A", True: "effect_loss_A"}).to_string())
     print(f"Three-seed mean effect MAE: {rank4[False].mean():.6f} -> {rank4[True].mean():.6f} A")
 
