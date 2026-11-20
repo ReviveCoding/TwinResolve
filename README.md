@@ -35,7 +35,25 @@ Run a single check with `python -m twinresolve TASK`.
 | `oracles` | Solve finite-scenario linear and integer programs and compare 600 objective rows across 120 instances with the release table. |
 | `registry` | Reconcile 487 condition identifiers and 46 prespecified contrasts with the ledger, including the two contrasts without a full-fleet estimate. |
 
-The full fleet simulations, Transformer training, and other historical studies have separate code and input requirements. The five checks above specify what is executed by the default command.
+GitHub Actions runs the five checks and the regression tests on pushes and pull requests to `main`. Three additional jobs run in parallel.
+
+| Job | Inputs, computation and acceptance criteria |
+| --- | --- |
+| Fleet replay, confirmation and stress | Regenerates the held-out fleets from Caltech calibration records and the registered seeds. Checks a SHA-256 digest of every generated vehicle input and replays three frozen controllers (fixed H0735, six-hour physical P0M, and FULLintegrated) through the C++ solver. Checks feasibility and mean unmet energy for each controller and panel against the registered release (absolute tolerance 0.00001 kWh). The 3,212 confirmation and 3,927 stress panels contain 913,792 vehicle sessions across both regimes, shared by all three controllers. |
+| Transformer retraining | Generates 3,072 training and 1,536 test pairs from the archived ACN-Sim battery implementation. Trains with and without matched-donor loss at seeds 17, 43 and 97. Checks the null, sham and observable ridge controls, the rank-4 effect MAE for each fit (absolute tolerance 0.02 A across CPU implementations), and the direction of all three paired differences. |
+
+Run the extended jobs on Linux with Python 3.12 and a C++17 compiler. The fleet checks use the frozen model weights and panel-specific coefficients. Other historical studies are available through the restore command below.
+
+```sh
+python -m pip install -r requirements.txt
+python tools/verify_fleet.py 0 --workers 2
+python tools/verify_fleet.py 1 --workers 2
+python -m pip install -r requirements-transformer.txt
+python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.10.0+cpu'
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python tools/verify_transformer.py
+```
+
+[tools/export_extended.py](tools/export_extended.py) rebuilds the compact fleet fixtures from the hash-verified registered release. The held-out inputs are regenerated independently of the stored reference outcomes.
 
 ## Code and data
 

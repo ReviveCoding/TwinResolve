@@ -16,7 +16,9 @@ class PhysicalTransformer(nn.Module):
         self.att=nn.TransformerEncoderLayer(24,3,48,dropout=0,batch_first=True);self.head=nn.Sequential(nn.Linear(24,32),nn.GELU(),nn.Linear(32,1))
     def encode(self,x):return self.att(self.inp(x)+self.pos)[:,-1]
     def out(self,x):return self.head(x).squeeze(-1)
-def run():
+def run(output_dir=None):
+    output_dir = ROOT/'results' if output_dir is None else output_dir
+    output_dir.mkdir(parents=True, exist_ok=True)
     x,d,y,yd,l,_=data(3072,584339,False);a,b,z,zd,lt,assign=data(1536,584340,True)
     target=zd-z;A,B=seq(x),seq(d);C,D=seq(a),seq(b);Y=torch.tensor(y/32,dtype=torch.float32);YD=torch.tensor(yd/32,dtype=torch.float32)
     feats=lambda x,d:np.column_stack([x,d,d-x])
@@ -50,6 +52,6 @@ def run():
         er=np.mean(e,0)
         for base in ['observable_ridge','full_donor','null']:
             effects.append([use,name,base,*interval(np.mean(accums[use,base],axis=0)-er)])
-    pd.DataFrame(rows,columns='seed effect_loss intervention subset n effect_MAE_A gt2A forecast_MAE_A'.split()).to_csv(ROOT/'results/latent_physics.csv',index=False)
-    pd.DataFrame(effects,columns='effect_loss intervention baseline gain lo hi'.split()).to_csv(ROOT/'results/latent_contrasts.csv',index=False)
+    pd.DataFrame(rows,columns='seed effect_loss intervention subset n effect_MAE_A gt2A forecast_MAE_A'.split()).to_csv(output_dir/'latent_physics.csv',index=False)
+    pd.DataFrame(effects,columns='effect_loss intervention baseline gain lo hi'.split()).to_csv(output_dir/'latent_contrasts.csv',index=False)
 if __name__=='__main__':run()
