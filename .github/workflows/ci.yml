@@ -41,3 +41,57 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Reproduce five CPU benchmark checks
         run: python -u -m twinresolve verify
+
+  extended:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Fleet replay (confirmation)
+            suite: fleet
+            regime: 0
+          - name: Fleet replay (stress)
+            suite: fleet
+            regime: 1
+          - name: Transformer retraining (three paired seeds)
+            suite: transformer
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up Python 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-transformer.txt
+      - name: Install CPU reproduction dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+      - name: Install CPU Transformer dependencies
+        if: matrix.suite == 'transformer'
+        run: |
+          python -m pip install -r requirements-transformer.txt
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.10.0+cpu'
+      - name: Check installed dependencies
+        run: python -m pip check
+      - name: Regenerate all held-out days and replay three controllers
+        if: matrix.suite == 'fleet'
+        env:
+          REGIME: ${{ matrix.regime }}
+        run: python -u tools/verify_fleet.py "$REGIME" --workers 2
+      - name: Regenerate battery pairs and retrain the Transformer
+        if: matrix.suite == 'transformer'
+        run: python -u tools/verify_transformer.py

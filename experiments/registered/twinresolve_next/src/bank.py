@@ -14,12 +14,15 @@ REF=[(1,2),(2,3),(3,1)]
 ID=[(h,p) for h in range(4) for p in range(4) if (h,p) not in REF]
 ACTIONS=[(0.,0.),(1.,0.),(0.,1.),(1.,1.),(.5,.5),(.5,0.),(0.,.5)]
 VIEWS=['none','behavior','physics']
-def init(cal_file):
-    global native
+def load_calibration(cal_file):
     assert hashlib.sha256(Path(cal_file).read_bytes()).hexdigest()=='9e2bf20576e4bf520a5a66173349b9b7ad2f713426394682c6c94efac64ed7f6'
     exp.cal=pd.read_csv(cal_file).to_numpy(float)
     group=np.clip((exp.cal[:,0]//3).astype(int),0,7)
     exp.maps=np.array([np.median(exp.cal[group==i if (group==i).sum()>=8 else np.ones(len(group),bool)][:,[2,3]],axis=0) for i in range(8)])
+
+def init(cal_file):
+    global native
+    load_calibration(cal_file)
     native=ctypes.CDLL(str(SRC/'dispatch.so'))
     ptr=np.ctypeslib.ndpointer(dtype=np.float64,flags='C_CONTIGUOUS')
     native.replay_extended.argtypes=[ptr,ctypes.c_int,ptr,ctypes.c_int,ptr]
