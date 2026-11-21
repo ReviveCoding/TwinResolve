@@ -25,20 +25,45 @@ def load_study(path):
     return module
 
 
+def check_definitions(rows, key, definitions, columns):
+    by_id = {item['id']: item for item in definitions}
+    if len(definitions) != len(by_id) or len(rows) != len(by_id) or {row[key] for row in rows} != by_id.keys():
+        raise ValueError(f'{key} identifiers do not match the registry')
+    for row in rows:
+        definition = by_id[row[key]]
+        for column in columns:
+            if row[column] != (definition.get(column) or ''):
+                raise ValueError(f'{row[key]}: {column} differs from the registry')
+        if 'linear_weights' in row:
+            weights = json.loads(row['linear_weights']) if row['linear_weights'] else None
+            if weights != definition.get('linear_weights'):
+                raise ValueError(f'{row[key]}: interaction weights differ from the registry')
+
+
 def registry():
     folder = EVIDENCE / 'registry'
     registered = json.loads((folder / 'original_registry.json').read_text(encoding='utf-8'))
     conditions = read_csv(folder / 'conditions.csv')
     contrasts = read_csv(folder / 'named_contrasts.csv')
-    for rows, key, definitions in [(conditions, 'cell_id', 'cells'), (contrasts, 'id', 'named_contrasts')]:
-        actual = [r[key] for r in rows]
-        expected = [r['id'] for r in registered[definitions]]
-        if len(set(actual)) != len(actual) or sorted(actual) != sorted(expected):
-            raise ValueError(f'{definitions} do not match the registry')
-    measured = sum(bool(r['gain'].strip()) for r in contrasts)
+    check_definitions(conditions, 'cell_id', registered['cells'], ('family', 'condition', 'arm'))
+    check_definitions(contrasts, 'id', registered['named_contrasts'],
+                      ('condition', 'inference_family', 'endpoint', 'orientation', 'reference', 'candidate'))
     counts = Counter(r['status'] for r in conditions)
-    if (len(conditions), len(contrasts), measured, counts['matched_execution'], counts['limited_execution']) != (487, 46, 44, 123, 328):
-        raise ValueError(f'Unexpected evidence coverage: {dict(counts)}, {measured} numerical contrasts')
+    if counts != {'matched_execution': 123, 'limited_execution': 328, 'no_eligible_data': 33,
+                  'requires_prospective_site': 2, 'archive_reference_only': 1}:
+        raise ValueError(f'Unexpected execution statuses: {dict(counts)}')
+    for row in conditions:
+        score = row['score'].strip()
+        executed = row['status'] in ('matched_execution', 'limited_execution')
+        if bool(score) != executed or (score and not np.isfinite(float(score))):
+            raise ValueError(f"Invalid score for {row['cell_id']} ({row['status']})")
+    missing = {row['id'] for row in contrasts if not row['gain'].strip()}
+    if len(contrasts) != 46 or missing != {'release.normal.ASAQC.FULL', 'release.stress.ASAQC.FULL'}:
+        raise ValueError(f'Unexpected full-fleet contrast coverage: {sorted(missing)}')
+    for row in contrasts:
+        if row['id'] not in missing and not np.isfinite(float(row['gain'])):
+            raise ValueError(f"Non-finite gain for {row['id']}")
+    measured = len(contrasts) - len(missing)
     print(f'Registry: {len(conditions)} conditions, {len(contrasts)} prespecified contrasts, {measured} numerical effects.')
 
 
@@ -46,17 +71,20 @@ def field():
     from .field import refit
     results = refit(EVIDENCE / 'field' / 'command_events.npz')
     rows = read_csv(next((EVIDENCE / 'registered_tables').glob('09_*.csv')))
-    sites = {'Caltech': 'caltech', 'Office': 'office_01', 'JPL': 'jpl'}
+    sites = {'Caltech chronological': 'caltech', 'Office 1 external': 'office_01', 'JPL transfer': 'jpl'}
     predictors = {'physical': 'physics', 'tree': 'direct', 'treeRes': 'residual'}
-    checked = 0
+    remaining = {(site, predictor) for site in sites for predictor in predictors}
     for row in rows:
         if row['Predictor'] in predictors:
-            site = sites[row['Field data'].split()[0]]
+            key = (row['Field data'], row['Predictor'])
+            if key not in remaining:
+                raise ValueError(f'Duplicate or unknown field comparison: {key}')
+            remaining.remove(key)
+            site = sites[row['Field data']]
             score = results[site][predictors[row['Predictor']]]
             np.testing.assert_allclose(score, float(row['Session-averaged MAE (A)']), atol=0.0005, rtol=0)
-            checked += 1
-    if checked != 9:
-        raise ValueError(f'Expected 9 field comparisons, found {checked}')
+    if remaining:
+        raise ValueError(f'Missing field comparisons: {sorted(remaining)}')
     print('Field refit (session-weighted MAE, amperes):', json.dumps(results, sort_keys=True))
 
 

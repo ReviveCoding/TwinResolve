@@ -26,19 +26,30 @@ def scores(out, reference, meta):
 
 def verify(root=ROOT):
     with (root / 'pairwise.csv').open() as stream:
-        table = {(row['split'], row['candidate'], row['reference'], row['metric']): row
-                 for row in csv.DictReader(stream)}
+        table = {}
+        for row in csv.DictReader(stream):
+            key = (row['split'], row['candidate'], row['reference'], row['metric'])
+            if key in table:
+                raise ValueError(f'Duplicate paired comparison: {key}')
+            table[key] = row
     settings = json.loads((root / 'meter/locked.json').read_text())
     for split, days in [('confirmation', 1536), ('stress', 1280)]:
         with np.load(root / 'meter' / f'new_{split}.npz', allow_pickle=False) as archive:
             outcomes, names, meta = archive['outcomes'], list(archive['names']), archive['meta']
-        if len(outcomes) != days or len(np.unique(meta[:, :3], axis=0)) != days or np.any(outcomes[:, :, 3]):
-            raise ValueError(f'Invalid held-out days or infeasible dispatch in {split}')
-        reference = outcomes[:, 0]
+        expected_days = np.indices((days // 32, 8, 4)).reshape(3, -1).T
+        if len(meta) != days or not np.array_equal(np.unique(meta[:, :3], axis=0), expected_days):
+            raise ValueError(f'Invalid held-out days in {split}')
+        if len(set(names)) != len(names) or outcomes.shape != (days, len(names), 12):
+            raise ValueError(f'Invalid dispatch outcome dimensions or policy names in {split}')
+        if not np.isfinite(outcomes).all() or np.any(outcomes[:, :, 3]):
+            raise ValueError(f'Invalid or infeasible dispatch in {split}')
+        reference = outcomes[:, names.index('v2_4h')]
         mixture = outcomes[:, names.index('mix')]
         with np.load(root / f'old_{split}.npz', allow_pickle=False) as archive:
             np.testing.assert_allclose(mixture, archive['base'], atol=1e-5, rtol=1e-6)
             previous = archive['old']
+        if previous.shape != mixture.shape or not np.isfinite(previous).all() or np.any(previous[:, 3]):
+            raise ValueError(f'Invalid or infeasible previous-policy dispatch in {split}')
         # All three policies use the same paired comparison panels and resampling seed.
         baseline = scores(mixture, reference, meta)
         panels = len(baseline)
