@@ -26,8 +26,15 @@ def directional_physics(static, observed, train, weights):
         fitting = mask[train]
         rows = train[fitting]
         change = target[rows] - previous[rows]
-        paths = previous[rows, None] + grid * change[:, None]
-        errors = np.average(abs(paths - observed[rows]), axis=1, weights=weights[fitting])
+        start = previous[rows, None]
+        actual = observed[rows]
+        fit_weights = weights[fitting]
+        # Evaluate a few coefficients at a time to bound the grid-by-event workspace.
+        error_blocks = []
+        for offset in range(0, len(grid), 8):
+            paths = start + grid[offset:offset + 8] * change[:, None]
+            error_blocks.append(np.average(abs(paths - actual), axis=1, weights=fit_weights))
+        errors = np.concatenate(error_blocks, axis=0)
         coefficients = grid.ravel()[errors.argmin(axis=0)]
         prior[mask] = previous[mask, None] + (target[mask] - previous[mask])[:, None] * coefficients
     return prior
