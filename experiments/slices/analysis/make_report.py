@@ -19,7 +19,6 @@ def report(out,project,html):
         assert len(df)==1,kw
         return df.iloc[0]
     def link(url,txt):return '<a href="'+escape(url,quote=True)+'">'+escape(txt)+'</a>'
-    def lib(id):return 'https://chatgpt.com/library?file_id='+id+'&account_id=personal'
     policy={'H0735':'고정 정책 H','costmix':'비용 혼합','frozen4':'기존 4회 재검토','old4h':'기존 4시간','P0M':'물리식 + 6시간 계획','P0T':'물리식 + 국소 재배분','P1T':'LSTM + 국소 재배분','sLLFgrid':'제약형 sLLF','RR':'라운드로빈'}
     kr={'normal':'정상','stress':'스트레스','Office1':'Office 1','Caltech':'Caltech','JPL':'JPL'}
     labels={'all':'전체','morning_light':'오전 10시 전 · 다른 차량 0~1대','peak_short':'16~21시 · 예상 체류 4시간 미만','small_long':'요청 12kWh 미만 · 예상 체류 8시간 이상'}
@@ -156,8 +155,7 @@ def report(out,project,html):
     txt+=p('슬라이스 회귀나무와 확률 혼합은 전체 결과를 본 뒤 새로 수행한 탐색이다. 정해진 하위 절단값은 별도 패널에서 점검했으나 기존 시험 자료의 재분할이다. 실제 체류·실제 수요·응답 지연은 사후 진단 변수다. 차종·사용자 인구통계·차량별 전력비가 없어 이 속성에 따른 공정성이나 개별 수익을 추정하지 않았다.')
     txt+=p('현장 우선 확인 항목은 하향 지시에서 잔차 부스팅의 이득이 새 기간·시설에서도 유지되는지, 보호 기준을 반영해 재배분했을 때 같은 비용에서 평균 공급 증가와 차량별 피해율 18% 이하를 함께 달성하는지다. 공유 전력망의 간섭을 보존하려면 시설·시간 블록 단위 비교가 적합하다.')
     txt+=h('근거와 상세 수치')
-    refs=[(lib('libfile_fde3_f-9246fde6acb081918a322c2f4c22060d_ff6a3d996f2c8191b0fad313f27925d8'),'최종 실험 보고서'),(lib('libfile_fde3_f-efb006babc0c819187967eecb71eeb57_ff6a3d996f2c8191b0fad313f27925d8'),'487개 실행 대장'),(lib('libfile_fde3_f-2642765f4a408191bdb46cbb6e546c12_ff6a3d996f2c8191b0fad313f27925d8'),'최종 원자료·코드'),(lib('libfile_fde3_f-2d14b7028bdc8191aca580ca4d07d0d7_ff6a3d996f2c8191b0fad313f27925d8'),'이전 5분 정책 슬라이스')]
-    txt+=p(' · '.join(link(u,l) for u,l in refs))
+    txt+=p('Source materials include the final report, the 487-condition registry, the original data and code, and the earlier five-minute policy analysis. See <code>experiments/releases.json</code> in the repository for archive identities.')
     txt+=note('현장 데이터와 통계 방법 출처. '+' · '.join(link(u,l) for u,l in [('https://ev.caltech.edu/dataset','Caltech ACN-Data'),('https://www.econ.ucdavis.edu/faculty/cameron/research/Cameron_Miller_JHR_2014_July_09.pdf','Cameron · Miller의 군집 추론'),('https://www.ime.usp.br/~abe/lista/pdf4R8xPVzCnX.pdf','Holm의 다중검정 보정')])+'.')
     txt+=note('동봉 ZIP의 README_KO와 결과표에서 각 그룹의 수, 정확한 분기값, 기준별 효과·구간, 사후 여부, 재현 순서를 확인할 수 있다. 487개 중 123개는 등록 범위와 일치했고 328개는 범위에 제한이 있었다. 나머지 36개에는 새 실행값이 없다.')
     add('검산과 현장 적용의 범위','차량의 손실은 7,139개 독립 모의 패널에서 재구성했다. 현장 원자료의 반복 사건은 주 단위로 묶어 불확실성을 계산했다.',txt)
