@@ -21,6 +21,13 @@ The following CPU checks run offline after dependency installation. The referenc
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
+```
+
+For a quick ledger audit, run `python -m twinresolve registry`. It checks the registered conditions and contrasts without refitting field models or solving the dispatch problems. Two contrasts have no full-fleet estimate and must stay in the registry.
+
+For all five checks and the regression suite, run the following in the same environment.
+
+```sh
 python -m twinresolve verify
 python -m unittest discover -s tests -v
 ```
@@ -35,7 +42,7 @@ Run a single check with `python -m twinresolve TASK`.
 | `oracles` | Solve finite-scenario linear and integer programs and compare 600 objective rows across 120 instances with the release table. |
 | `registry` | Reconcile 487 condition identifiers and 46 prespecified contrasts with the ledger, including the two contrasts without a full-fleet estimate. |
 
-GitHub Actions runs the five checks and the regression tests on pushes and pull requests to `main`. Three additional jobs run in parallel.
+GitHub Actions runs the five checks and the regression tests on pushes and pull requests to `main`. The fleet and transformer checks run in three additional jobs. They have separate entry points and dependencies.
 
 | Job | Inputs, computation and acceptance criteria |
 | --- | --- |
