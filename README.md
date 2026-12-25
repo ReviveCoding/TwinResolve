@@ -86,3 +86,9 @@ Original release scripts can depend on their archived environment, external publ
 The field refit trains six boosted regressors without initializing the neural training stack. The redispatch verifier reuses baseline scores and bootstrap draws across policies, and selects the worst decile by partition. The exact solver constructs a sparse constraint matrix directly. The directional-value enumeration computes the maximum cut score once per network.
 
 On the release machine, seven timed runs of the redispatch verifier after warm-up gave median times of 0.264 s for the archived verifier and 0.135 s for the repository version. Runs alternated order, used the same stored actions, and limited BLAS to one thread. These timings describe the verification script.
+
+## Pretrained weights and inference
+
+Run the fixed, six-hour physics and integrated controllers on one held-out panel using the frozen confirmation and stress parameters.
+
+[Download the weights](https://github.com/ReviveCoding/TwinResolve/releases/tag/fleet-weights-v1) · [Run inference and reproduce the checks](WEIGHTS.md) · [Inference code](tools/infer_fleet.py)
